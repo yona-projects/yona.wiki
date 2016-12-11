@@ -1,5 +1,6 @@
 Yona는 Apache 2.0 라이선스로 제공됩니다.
-https://www.apache.org/licenses/LICENSE-2.0
+
+원문 주소 : https://www.apache.org/licenses/LICENSE-2.0
 
 이하 전문입니다. (2016.12.11. 인용)
 > Apache License
