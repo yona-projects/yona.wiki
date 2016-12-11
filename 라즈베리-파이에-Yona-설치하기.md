@@ -72,4 +72,4 @@ db.default.password="DB암호"
 
 ### 9. Yona 실행
  - ./bin/yona&
- - 이후 다른 페이지에서 http://주소:9000 을 입력하면 Yona가 환영해줄 것이다.
+ - 이후 다른 컴퓨터에서 http://주소:9000 을 입력하면 Yona가 환영해줄 것이다.
