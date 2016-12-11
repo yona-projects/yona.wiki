@@ -29,4 +29,5 @@
 * 라이선스 관리 ◦Yona는 기본적으로 Apahce2 라이선스를 준수하며
  * Yona를 사용하는 조직이 그 자체를 상용화해서 판매해도 문제가 없을 정도로 사용 라이브러리 및 설치 사용 시의 라이선스 관리에 주의를 기울이고 있습니다.
 
-참고링크 : https://repo.yona.io/yona-projects/yona/post/3
+--
+* **참고** : [Yona 개발 사이트의 글(왜 Yona를 써야하나?)](https://repo.yona.io/yona-projects/yona/post/3)
