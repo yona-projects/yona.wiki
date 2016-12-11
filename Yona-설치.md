@@ -53,4 +53,4 @@ db.default.password="yonadan"
 ```
 [error] play - Specified key was too long; max key length is 767 bytes [ERROR:1071, SQLSTATE:42000] 
 ```
-가 발생할 경우 문서 하단의 `MariaDB 767 byte 에러` 항목을 참고해 주세요
+가 발생할 경우 문서 하단의 [[MariaDB 767 byte 에러|MariaDB 767 byte 에러 대책]] 항목을 참고해 주세요
