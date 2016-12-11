@@ -17,7 +17,9 @@ Welcome to the yona wiki!
  2. [[Yobi에서 Yona로 업그레이드|Yobi에서 Yona로 업그레이드]]
  3. [[소스코드를 직접 내려 받아서 빌드 실행하기|소스코드를 직접 내려 받아서 빌드 실행하기]]
  4. [[라즈베리 파이에 Yona 설치하기|라즈베리 파이에 Yona 설치하기]]
-* [[Yona 설정 방법|Yona 설정 방법]]
+* Yona 설정 방법
+ 1. [[Yona 재시작 쉘 설정|Yona 재시작 쉘 설정]]
+ 2. [[Yona 메일서버 설정|Yona 메일서버 설정]]
 * Yona 관리 방법
  1. [[Yona 업그레이드|Yona 업그레이드]]
  2. [[Yona 데이터 백업|Yona 데이터 백업]]
