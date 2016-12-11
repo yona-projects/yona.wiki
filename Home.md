@@ -20,6 +20,7 @@ Welcome to the yona wiki!
 * Yona 설정 방법
  1. [[YONA_HOME 설정|YONA_HOME 설정]]
  2. [[자바 환경 변수 설정|자바 환경 변수 설정]]
+ 3. [[사용 포트 변경하기|사용 포트 변경하기]]
  5. [[Yona 메일서버 설정|Yona 메일서버 설정]]
 * Yona 관리 방법
  1. [[Yona 업그레이드|Yona 업그레이드]]
