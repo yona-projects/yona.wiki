@@ -1,5 +1,5 @@
 ### HW 사양 
- - CPU : ARM, x86 등 JAVA가 기동가능한 CPU면 괜찮음.
+ - CPU : ARM, x86 등 JAVA가 기동가능한 CPU면 괜찮음
  - RAM : 1GB 이상 (작동 중 사용 메모리가 900메가 가까이 측정됨)
 
 ### SW 사양
