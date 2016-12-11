@@ -19,7 +19,8 @@ Welcome to the yona wiki!
  4. [[라즈베리 파이에 Yona 설치하기|라즈베리 파이에 Yona 설치하기]]
 * Yona 설정 방법
  1. [[YONA_HOME 설정|YONA_HOME 설정]]
- 2. [[Yona 메일서버 설정|Yona 메일서버 설정]]
+ 2. [[자바 환경 변수 설정|자바 환경 변수 설정]]
+ 5. [[Yona 메일서버 설정|Yona 메일서버 설정]]
 * Yona 관리 방법
  1. [[Yona 업그레이드|Yona 업그레이드]]
  2. [[Yona 데이터 백업|Yona 데이터 백업]]
