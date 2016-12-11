@@ -8,8 +8,8 @@ Welcome to the yona wiki!
 
 ### 읽어보기
 * [[Yona?|Yona?]]
-* 왜 Yona를 써야 하나?(Why Yona?)
-* Yona 배포 라이선스
+* [[왜 Yona를 써야 하나?|왜 Yona를 써야 하나?]]
+* [[Yona 배포 라이선스|Yona 배포 라이선스]]
 * Yona 설치 환경(설치 조건)
 * Yona 설치 방법
 * Yona 설정 방법
