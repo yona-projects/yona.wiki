@@ -12,10 +12,10 @@ Welcome to the yona wiki!
 * [[왜 Yona를 써야 하나?|왜 Yona를 써야 하나?]]
 * [[Yona 배포 라이선스|Yona 배포 라이선스]]
 * [[Yona 설치 환경|Yona 설치 환경]]
-* [[Yona 설치 방법|Yona 설치 방법]]
+* Yona 설치 방법
  1. [[Yona 설치하기|Yona 설치하기]]
  2. [[라즈베리 파이에 Yona 설치하기|라즈베리 파이에 Yona 설치하기]]
 * [[Yona 설정 방법|Yona 설정 방법]]
-* [[Yona 관리 방법|Yona 관리 방법]]
+* Yona 관리 방법
  1. [[Yona 업그레이드|Yona 업그레이드]]
  2. [[Yona 데이터 백업|Yona 데이터 백업]]
