@@ -14,7 +14,7 @@
 
 # II. 라즈베리 파이 초기 설정하기
 ### 1. raspi-config 기본 세팅 및 재부팅
- - 호스트명 부여, 비디오 램 줄이기(최소 16MB로 지정) 외 지역화, 잡다한 통신방법 끄기
+ - 호스트명 부여, 비디오 램 줄이기(최소 16MB로 지정) 외 지역화, 잡다한 통신방법 끄기, SSH 개방
 
 ### 2. 블루투스 연결 차단하기(라즈베리 파이 3만 해당)
  - update-rc.d bluetooth disable 
@@ -45,5 +45,31 @@
  - http://주소/phpmyadmin 으로 입력하면 설정페이지에 들어가고, 그곳에서 계정생성하면서 같은 이름으로 DB생성하면 됨.
  - DB 파일 시스템 타입을 utf8mb4_bin 로 맞출 것(DB 만들고 설정하는 곳에서 바꿀 수 있음).
 
-### 7. Yona 받기
+### 7. Oracle Java 8 설치하기 
+ - 참고 : [라즈베리에 오라클 자바 8 설치하기](http://www.rpiblog.com/2014/03/installing-oracle-jdk-8-on-raspberry-pi.html)
+ - [자바 다운로드 페이지](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)에 가서 자바를 받는다.
+ - Linux ARM 32 Hard Float ABI <- 글쓴이는 이걸로 받았다.
+ - sudo tar zxvf jdk-8-linux-arm-vfp-hflt.tar.gz -C /opt
+ - sudo update-alternatives --install /usr/bin/javac javac /opt/jdk1.8.0/bin/javac 1
+ - sudo update-alternatives --install /usr/bin/java java /opt/jdk1.8.0/bin/java 1
+ - sudo update-alternatives --config javac
+ - sudo update-alternatives --config java
+ - 여기까지 하면 자바 설치 끝. 뭔가 복잡하다.
+
+### 8. Yona 받기 및 설정
  - wget https://github.com/yona-projects/yona/releases/download/v1.1.0/yona-v1.1.0-bin.zip
+ - unzip yona-v1.1.0-bin.zip
+ - cd yona
+ - ./bin/yona 
+ - 이렇게 하면 패스워드 오류나고 conf 폴더가 생성됨.
+ - vi ./conf/application.conf  - 파일 수정
+```
+db.default.driver=org.mariadb.jdbc.Driver
+db.default.url="jdbc:mariadb://127.0.0.1:3306/yona?useServerPrepStmts=true"
+db.default.user=DB계정명
+db.default.password="DB암호"
+```
+
+### 9. Yona 실행
+ - ./bin/yona&
+ - 이후 다른 페이지에서 http://주소:9000 을 입력하면 Yona가 환영해줄 것이다.
