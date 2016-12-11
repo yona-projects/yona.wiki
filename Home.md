@@ -29,5 +29,6 @@ Welcome to the yona wiki!
  4. [[MariaDB 767 byte 에러 대책|MariaDB 767 byte 에러 대책]]
 
 
-ps1. Yona 구축 자료 및 문제점 발생시 참고할 방도가 적어서 Wiki를 정리합니다. ^ㅇ^
-ps2. 뭔가 도움이 되었으면 좋겠습니다.
+
+
+**ps.** Yona 구축 자료 및 문제점 발생시 참고할 방도가 적어서 Wiki를 정리합니다. ^ㅇ^
