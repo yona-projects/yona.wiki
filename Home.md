@@ -7,7 +7,7 @@ Welcome to the yona wiki!
 * Yona 프로젝트 공식 사이트 : http://yona.io
 
 ### 읽어보기
-* Yona?
+* [[Yona?|Yona?]]
 * 왜 Yona를 써야 하나?(Why Yona?)
 * Yona 배포 라이선스
 * Yona 설치 환경(설치 조건)
