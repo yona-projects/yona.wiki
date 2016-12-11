@@ -15,7 +15,6 @@ Welcome to the yona wiki!
 * [[Yona 설치 방법|Yona 설치 방법]]
  1. [[Yona 설치하기|Yona 설치하기]]
  2. [[라즈베리 파이에 Yona 설치하기|라즈베리 파이에 Yona 설치하기]]
- 3. [[소스코드로 Yona 설치하기|소스코드로 Yona 설치하기]]
 * [[Yona 설정 방법|Yona 설정 방법]]
 * [[Yona 관리 방법|Yona 관리 방법]]
  1. [[Yona 업그레이드|Yona 업그레이드]]
