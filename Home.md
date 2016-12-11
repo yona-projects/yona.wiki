@@ -13,5 +13,5 @@ Welcome to the yona wiki!
 * Yona 설치 환경(설치 조건)
 * Yona 설치 방법
 * Yona 설정 방법
-* Yona 업그레이드
+* [[Yona 업그레이드|Yona 업그레이드]]
 * Yona 데이터 백업
