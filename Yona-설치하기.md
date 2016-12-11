@@ -1,6 +1,6 @@
 Yona는 기본적으로 다음 2단계로 설치됩니다.
 
-- [[MariaDB설치|MariaDB설치]]
+- [[MariaDB 설치|MariaDB 설치]]
 - Yona 설치
 
 Yona는 앞으로 기본DB를 MariaDB를 사용할 예정입니다. 다만 Yona 1.0 기준으로 yona-h2.zip 을 따로 제공합니다.
