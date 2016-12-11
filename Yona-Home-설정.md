@@ -1,4 +1,4 @@
-[간단한 재시작 쉘 예제](https://github.com/yona-projects/yona/blob/next/restart.sh)
+참고 : [간단한 재시작 쉘 예제](https://github.com/yona-projects/yona/blob/next/restart.sh)
 
 #### Linux, OSX의 경우
 
