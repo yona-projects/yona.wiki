@@ -27,3 +27,5 @@ Welcome to the yona wiki!
  2. [[Yona 데이터 백업|Yona 데이터 백업]]
  3. [[MariaDB 재시작 방법|MariaDB 재시작 방법]]
  4. [[MariaDB 767 byte 에러 대책|MariaDB 767 byte 에러 대책]]
+
+ps. Yona 구축 자료 및 문제점 발생시 참고할 방도가 적어서 Wiki를 정리합니다. ^ㅇ^
