@@ -28,7 +28,7 @@ Welcome to the yona wiki!
  2. [[Yona 데이터 백업|Yona 데이터 백업]]
  3. [[MariaDB 재시작 방법|MariaDB 재시작 방법]]
  4. [[MariaDB 767 byte 에러 대책|MariaDB 767 byte 에러 대책]]
-
+ 5. [[MariaDB 백업 및 이전/복구 방법 | DB 백업 및 이전 복구 방법 ]]
 
 
 
