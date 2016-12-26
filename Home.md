@@ -30,6 +30,7 @@ Welcome to the yona wiki!
  4. [[MariaDB 767 byte 에러 대책|MariaDB 767 byte 에러 대책]]
  5. [[MariaDB 백업 및 이전/복구 방법 | DB 백업 및 이전 복구 방법 ]]
  6. [[Yona 종료하기|Yona 종료하기]]
+ 7. [[부팅 시 Yona 자동 실행하기(리눅스)|부팅 시 Yona 자동 실행하기(리눅스)]]
 
 
 **ps.** Yona 구축 자료 및 문제점 발생시 참고할 방도가 적어서 Wiki를 정리합니다. ^ㅇ^
