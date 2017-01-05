@@ -5,10 +5,10 @@ Windows 에 MariaDB 설치 방법이 일부 Linux 용과 다른 부분이 있어
  * https://downloads.mariadb.org/mariadb/10.1.11/#os_group=windows
 
 #### 2. DB 설치
- * 설치 위자드 4번째 화면
+ * 설치 4번째 화면
    + root 패스워드 입력
    + 'Use UTF8 as default server's character set' 체크박스 체크
- * 설치 위자드 5번째 화면
+ * 설치 5번째 화면
    + Install as service : Service Name 에 윈도우 서비스로 등록될 서비스명 입력 (기본 MySQL)
 
 #### 3. DB 설치후 유저 및 Database 생성 
