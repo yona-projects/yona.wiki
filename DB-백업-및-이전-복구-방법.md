@@ -2,8 +2,12 @@ MariaDB를 사용하면 매우 간단하게 백업 및 이전, 복구가 가능�
 
 백업
 ---
+```
 mysqldump yona -uyona -p암호 > backup.sql
+```
 
+`주의`: Windows 의 경우, 그냥 콘솔에서 상기 커맨드를 실행하면 '권한없음' 에러가 발생합니다.
+  - 시작 > 모든 프로그램 > MariaDB 10.x > Command Prompt 바로가기를 '관리자 권한으로 실행' 해서 콘솔창을 실행하세요.
 
 복구
 --
