@@ -56,7 +56,7 @@ Windows 에 MariaDB 설치 방법이 일부 Linux 용과 다른 부분이 있어
 
  * my.ini 파일 설정
    - [DB설치폴더]/data/my.ini 파일을 열어 아래 내용을 추가해 주세요. 
-     > 또는 시작 > 모든 프로그램 > MariaDB 10.1 > my.ini 바로가기 클릭
+     + (또는 시작 > 모든 프로그램 > MariaDB 10.1 > my.ini 바로가기 클릭)
    - 샘플참고: https://github.com/yona-projects/yona/blob/next/support-script/mariadb/my.cnf
 
   ```
