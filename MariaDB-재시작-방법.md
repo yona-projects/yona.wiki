@@ -16,5 +16,5 @@ mysql.server restart
 참고: http://coolestguidesontheplanet.com/start-stop-mysql-from-the-command-line-terminal-osx-linux/
 
 ### 2. Windows
-시작 > services.msc 입력 후 엔터
-설치 시 설정한 윈도우 서비스명 (기본 MySQL) 을 찾아 '재시작'
+ 1. 시작 > services.msc 입력 후 엔터
+ 2. 설치 시 설정한 윈도우 서비스명 (기본 MySQL) 을 찾아 '다시시작'
