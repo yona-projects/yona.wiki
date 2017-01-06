@@ -14,6 +14,31 @@ Windows 에 MariaDB 설치 방법이 일부 Linux 용과 다른 부분이 있어
 #### 3. DB 설치후 유저 및 Database 생성 
 
 기본 진행 내용은 MariaDB에 root 유저로 접속한 다음 yona 유저를 만들고 DB를 만들고 해당 DB의 모든 권한을 yona 유저에게 주는 작업입니다.
+ * my.ini 파일 설정
+   - [DB설치폴더]/data/my.ini 파일을 열어 아래 내용을 추가해 주세요. 
+     + (또는 시작 > 모든 프로그램 > MariaDB 10.1 > my.ini 바로가기 클릭)
+   - 샘플참고: https://github.com/yona-projects/yona/blob/next/support-script/mariadb/my.cnf
+
+  ```
+   [client]
+   default-character-set=utf8mb4
+
+   [mysql]
+   default-character-set=utf8mb4
+
+   [mysqld]
+   collation-server=utf8mb4_unicode_ci
+   init-connect='SET NAMES utf8mb4'
+   character-set-server=utf8mb4
+   lower_case_table_names=1
+   innodb_file_format=barracuda
+   innodb_large_prefix=on
+  ```
+
+ * MariaDB 서비스 재시작
+   - DB 설치가 완료되면서 서비스가 자동 실행되므로 상기에 설정한 my.ini 의 내용을 적용하기 위해 서비스를 재시작해야 합니다.
+   - 시작 > services.msc 입력 후 엔터
+     + 설치 시 설정한 윈도우 서비스명 (기본 MySQL) 을 찾아 '재시작'
 
  * MariaDB root 유저로 접속
    + 시작 > 모든 프로그램 > MariaDB 10.1 > Command Prompt 를 마우스 우클릭 : 관리자 권한으로 실행
@@ -25,7 +50,7 @@ Windows 에 MariaDB 설치 방법이 일부 Linux 용과 다른 부분이 있어
   ```
    create user 'yona' IDENTIFIED BY 'yonadan';
   ```
-   > `주의`: Windows의 경우 user를 'yona'@'loaclhost' 로 생성하면 원격에서 DB 접속이 되지 않음
+   > `참고`: Windows의 경우 user를 'yona'@'loaclhost' 로 생성하면 원격에서는 DB 접속이 되지 않음
    >   - Yona 서버에서 DB에 접근 시 [ID]@[컴퓨터명] 으로 로그인을 시도함 (예: yona@YONA-SERVER)
    >   - 도메인 없이 'yona'로 유저를 생성하면 모든 도메인에서 다 접근을 허용하도록 생성됨
 
@@ -54,28 +79,4 @@ Windows 에 MariaDB 설치 방법이 일부 Linux 용과 다른 부분이 있어
    use yona
   ```
 
- * my.ini 파일 설정
-   - [DB설치폴더]/data/my.ini 파일을 열어 아래 내용을 추가해 주세요. 
-     + (또는 시작 > 모든 프로그램 > MariaDB 10.1 > my.ini 바로가기 클릭)
-   - 샘플참고: https://github.com/yona-projects/yona/blob/next/support-script/mariadb/my.cnf
-
-  ```
-   [client]
-   default-character-set=utf8mb4
-
-   [mysql]
-   default-character-set=utf8mb4
-
-   [mysqld]
-   collation-server=utf8mb4_unicode_ci
-   init-connect='SET NAMES utf8mb4'
-   character-set-server=utf8mb4
-   lower_case_table_names=1
-   innodb_file_format=barracuda
-   innodb_large_prefix=on
-  ```
-
- * MariaDB 서비스 재시작
-   - DB 설치가 완료되면서 서비스가 자동 실행되므로 상기에 설정한 my.ini 의 내용을 적용하기 위해 서비스를 재시작해야 합니다.
-   - 시작 > services.msc 입력 후 엔터
-     + 설치 시 설정한 윈도우 서비스명 (기본 MySQL) 을 찾아 '재시작'
+ 
