@@ -2,7 +2,7 @@
 Windows 에 MariaDB 설치 방법이 일부 Linux 용과 다른 부분이 있어 따로 정리합니다.
 
 #### 1. Windows용 MariaDB 다운로드 
- * https://downloads.mariadb.org/mariadb/10.1.11/#os_group=windows
+ * https://downloads.mariadb.org/mariadb/10.1.20/#os_group=windows
 
 #### 2. DB 설치
  * 설치 4번째 화면
@@ -41,7 +41,7 @@ Windows 에 MariaDB 설치 방법이 일부 Linux 용과 다른 부분이 있어
      + 설치 시 설정한 윈도우 서비스명 (기본 MySQL) 을 찾아 '재시작'
 
  * MariaDB root 유저로 접속
-   + 시작 > 모든 프로그램 > MariaDB 10.1 > Command Prompt 를 마우스 우클릭 : 관리자 권한으로 실행
+   + 시작 > 모든 프로그램 > MariaDB 10.1 > Command Prompt 를 마우스 우클릭 : (자세히->) 관리자 권한으로 실행
     ```
      mysql -uroot -p[패스워드]
     ```
@@ -53,6 +53,33 @@ Windows 에 MariaDB 설치 방법이 일부 Linux 용과 다른 부분이 있어
    > `참고`: Windows의 경우 user를 'yona'@'loaclhost' 로 생성하면 원격에서는 DB 접속이 되지 않음
    >   - Yona 서버에서 DB에 접근 시 [ID]@[컴퓨터명] 으로 로그인을 시도함 (예: yona@YONA-SERVER)
    >   - 도메인 없이 'yona'로 유저를 생성하면 모든 도메인에서 다 접근을 허용하도록 생성됨
+   >   - MariaDB와 Yona를 같은 서버에 설치할 경우의 유저 생성 예)
+  ```
+   create user 'yona'@'localhost' IDENTIFIED BY 'yonadan';
+  ```
+
+* DB 설정 확인
+```
+SHOW VARIABLES WHERE Variable_name LIKE 'character\_set\_%' OR Variable_name LIKE 'collation%';
+```
+결과가 다음과 같으면 정상입니다.
+```
++--------------------------+--------------------+
+| Variable_name            | Value              |
++--------------------------+--------------------+
+| character_set_client     | utf8mb4            |
+| character_set_connection | utf8mb4            |
+| character_set_database   | utf8mb4            |
+| character_set_filesystem | binary             |
+| character_set_results    | utf8mb4            |
+| character_set_server     | utf8mb4            |
+| character_set_system     | utf8               |
+| collation_connection     | utf8mb4_general_ci |
+| collation_database       | utf8mb4_unicode_ci |
+| collation_server         | utf8mb4_unicode_ci |
++--------------------------+--------------------+
+```
+
 
  * DB 생성 UTF8 확장문자열을 저장할 수 있는 포맷으로 지정해서 생성합니다.
   ```
