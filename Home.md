@@ -9,22 +9,25 @@ Welcome to the yona wiki!
 
 ### 읽어보기
 * [[Yona가 무엇인가?|Yona가 무엇인가?]]
-* [[왜 Yona를 써야 하나?|왜 Yona를 써야 하나?]]
-* [[Yona 배포 라이선스|Yona 배포 라이선스]]
-* [[Yona 설치 환경|Yona 설치 환경]]
-* [Yona 버전별 릴리즈 정보](https://github.com/yona-projects/yona/tags)
+ * [[왜 Yona를 써야 하나?|왜 Yona를 써야 하나?]]
+ * [[Yona 배포 라이선스|Yona 배포 라이선스]]
+ * [[Yona 설치 환경|Yona 설치 환경]]
+ * [Yona 버전별 릴리즈 정보](https://github.com/yona-projects/yona/tags)
+
 * Yona 설치 방법
  1. [[Yona 설치하기|Yona 설치하기]]
  2. [[Yobi에서 Yona로 업그레이드|Yobi에서 Yona로 업그레이드]]
  3. [[소스코드를 직접 내려 받아서 빌드 실행하기|소스코드를 직접 내려 받아서 빌드 실행하기]]
  4. [[라즈베리 파이에 Yona 설치하기|라즈베리 파이에 Yona 설치하기]]
  5. [[Yona 1.3으로 업그레이드 하기|Yona 1.3으로 업그레이드 하기]]
+
 * Yona 설정 방법
  1. [[YONA_HOME 설정|YONA_HOME 설정]] - Yona 1.3으로 업그레이드 하면서 변경(삭제)
  2. [[자바 환경 변수 설정|자바 환경 변수 설정]]
  3. [[사용 포트 변경하기|사용 포트 변경하기]]
  5. [[Yona 메일서버 설정|Yona 메일서버 설정]]
  6. [[첨부파일 최대 용량 수정하기|첨부파일 최대 용량 수정하기]]
+
 * Yona 관리 방법
  1. [[Yona 업그레이드|Yona 업그레이드]]
  2. [[Yona 데이터 백업|Yona 데이터 백업]]
