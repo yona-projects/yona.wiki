@@ -11,6 +11,9 @@ Yona는 팀이 개발을 진행하는데 그 속도를 높이고 효율을 증�
 
 등을 비롯하여 일상적인 업무에서 개발 전반에 이르는 다양한 기능을 포함하고 있습니다.
 
+***
+
+### Yona 스크린 샷
 ![Yona Main](http://link.beeto.kr/yona1.jpg)
 ![Yona Project](http://link.beeto.kr/yona2.jpg)
 ![Yona Code](http://link.beeto.kr/yona3.jpg)
