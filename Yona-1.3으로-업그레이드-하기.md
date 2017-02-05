@@ -30,7 +30,7 @@
 
 **2. Yona 1.3 받고 압축 풀기**
  ```
-# Yona 1.3 받아오기 (현재 디렉토리에 받아집니다)
+# Yona 1.3 받아오기 (현재 디렉토리에 받아집니다:여기서는 /)
 wget https://github.com/yona-projects/yona/releases/download/v1.3.0/yona-v1.3.0-bin.zip
 
 # Yona 압축풀기
