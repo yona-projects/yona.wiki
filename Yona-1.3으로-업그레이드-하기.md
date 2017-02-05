@@ -72,10 +72,10 @@ mv yona-1.3.0/ yona
  ```
  cd /yona
  YONA_DATA=/yona_data;export YONA_DATA
- bin/yona
+ bin/yona&
  ```
  - /yona/bin/에 가서 바로 yona 실행하면 DB 접속 오류나요. ^^; bin 디렉토리보다 한계단 위에서 실행하세요.
- - 예시의 경로를 사용하시려면 요나 실행시 sudo를 붙여서 루트권한으로 실행하도록 해주세요. 
+ - 예시의 경로를 사용하시려면 Yona 실행시 sudo를 붙여서 루트권한으로 실행하도록 해주세요. 
 
 ### 참고 : Yona 문서 (릴리즈, 업그레이드 방법) 
  - https://github.com/yona-projects/yona/releases/tag/v1.3.0
