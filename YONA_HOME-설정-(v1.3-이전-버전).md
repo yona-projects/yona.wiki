@@ -1,6 +1,7 @@
 참고 : [간단한 재시작 쉘 예제](https://github.com/yona-projects/yona/blob/next/restart.sh)
 
-v1.3부터는 Yona가 설치된 위치를 지정하는 YONA_HOME 대신에 Yona가 사용하는 설정과 데이터의 상위 디렉터리 위치를 가르키는 YONA_DATA 환경변수만 사용합니다.  See: [본격적인-첫-화면-보기-위한-실행](https://github.com/yona-projects/yona/blob/master/docs/ko/install-yona-server.md#본격적인-첫-화면-보기-위한-실행)
+v1.3부터는 Yona가 설치된 위치를 지정하는 YONA_HOME 대신에 Yona가 사용하는 설정과 데이터의 상위 디렉터리 위치를 가르키는 YONA_DATA 환경변수만 사용합니다.  
+See: [본격적인-첫-화면-보기-위한-실행](https://github.com/yona-projects/yona/blob/master/docs/ko/install-yona-server.md#본격적인-첫-화면-보기-위한-실행)
 
 #### Linux, OSX의 경우
 
