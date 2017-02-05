@@ -24,7 +24,7 @@
  mv /yona/conf/ /yona_data
  mv /yona/uploads/ /yona_data 
 
- # 기존 Yona 폴더 이름 변경
+ # 기존 Yona 폴더 이름 변경(업그레이드 정상 완료 후, 삭제)
  mv /yona /yona_1.2
  ```
 
