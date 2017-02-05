@@ -12,6 +12,7 @@ Welcome to the yona wiki!
 * [[왜 Yona를 써야 하나?|왜 Yona를 써야 하나?]]
 * [[Yona 배포 라이선스|Yona 배포 라이선스]]
 * [[Yona 설치 환경|Yona 설치 환경]]
+* [Yona 버전별 릴리즈 정보](https://github.com/yona-projects/yona/tags)
 * Yona 설치 방법
  1. [[Yona 설치하기|Yona 설치하기]]
  2. [[Yobi에서 Yona로 업그레이드|Yobi에서 Yona로 업그레이드]]
