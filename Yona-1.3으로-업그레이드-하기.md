@@ -44,9 +44,11 @@ mv yona-1.3.0/ yona
 
  #Social Login Supports
  application.social.login.support = "github, google"
- #application.use.social.login.only = true //이건 외부로그인만 사용..이란 옵션이에요. 사용하려면 # 삭제.
  include "social-login.conf"
- ```
+
+ #이건 외부로그인만 사용..이란 옵션이에요. 사용하려면 # 삭제하고 입력.
+ #application.use.social.login.only = true
+  ```
 
  * /yona_data/conf/application-logger.xml 변수 수정(이라 읽고.. 통째 교체)
  ```
