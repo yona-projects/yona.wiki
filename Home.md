@@ -21,6 +21,7 @@ Welcome to the yona wiki!
 
 
 * [[Yona 업그레이드|Yona 업그레이드]]
+ * [[yobi 0.7x 에서 yobi 0.8.x 로 업그레이드 하기|yobi 0.7x 에서 yobi 0.8.x 로 업그레이드 하기]]
  * [[Yobi에서 Yona로 업그레이드|Yobi에서 Yona로 업그레이드]]
  * [[Yona 1.3으로 업그레이드 하기|Yona 1.3으로 업그레이드 하기]] **(중요!!)**
 
