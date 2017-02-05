@@ -14,7 +14,7 @@
 ***
 
 ### Yona 스크린 샷
-![Yona Main](http://link.beeto.kr/yona1.jpg)
-![Yona Project](http://link.beeto.kr/yona2.jpg)
-![Yona Code](http://link.beeto.kr/yona3.jpg)
-![Yona Issue](http://link.beeto.kr/yona4.jpg)
+![Yona Main](http://link.beeto.kr/yona_1.jpg)
+![Yona Project](http://link.beeto.kr/yona_2.jpg)
+![Yona Code](http://link.beeto.kr/yona_3.jpg)
+![Yona Issue](http://link.beeto.kr/yona_4.jpg)
