@@ -6,7 +6,7 @@ v1.3부터는 Yona가 설치된 위치를 지정하는 YONA_HOME 대신에 Yona�
 
 `YONA_HOME` 속성을 통해 Yona가 데이터, 데이터베이스, 설정파일을 불러오고 저장할
 홈 디렉터리를 지정할 수 있습니다. 예를 들어, /home/user/yona를 홈 디렉터리로
-사용하려면 Yona를 시작할 때 다음과 같이 지정합니다. (실행은 yona 폴더에서)
+사용하려면 Yona를 시작할 때 다음과 같이 지정합니다. (실행은 yona 홈 디렉토리 폴더에서)
 
     YONA_HOME=/home/user/yona
     bin/yona
