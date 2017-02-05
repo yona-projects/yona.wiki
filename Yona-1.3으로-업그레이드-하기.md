@@ -8,9 +8,9 @@
 ### 업그레이드 방법
 기존 1.2에서 업그레이드를 기준으로 기록합니다. 
  - 테스트 환경:라즈베리파이3, 라즈비안 제시(데비안 리눅스)
-자료가 많으신 분은 사전에 백업을 하시고 업그레이드하세요. ^ㅇ^
+ - 자료가 많으신 분은 사전에 백업을 하시고 업그레이드하세요. ^ㅇ^
 
-1. Yona 데이터 폴더를 만들고 데이터 옮기기
+**1. Yona 데이터 폴더를 만들고 데이터 옮기기**
  - 요나 데이터 폴더를 **/yona_data**로 가정하겠습니다. 
    - (필요에 따라 다른 장소에 지정하셔도 됩니다)
  - 기존 요나 1.2의 설치폴더를 **/yona**로 가정하겠습니다.
@@ -28,7 +28,7 @@
  mv /yona /yona_1.2
  ```
 
-2. Yona 1.3 받고 압축 풀기
+**2. Yona 1.3 받고 압축 풀기**
  ```
 # Yona 1.3 받아오기 (현재 디렉토리에 받아집니다)
 wget https://github.com/yona-projects/yona/releases/download/v1.3.0/yona-v1.3.0-bin.zip
@@ -40,7 +40,7 @@ unzip yona-v1.3.0-bin.zip
 mv yona-1.3.0/ yona
  ```
 
-3. Yona 설정파일 변경 (업그레이드에 따른 자료 변경)
+**3. Yona 설정파일 변경 (업그레이드에 따른 자료 변경)**
  * /yona_data/conf/application.conf 
  ```
  # 가장 아래쪽에 첨부합니다. (외부로그인 관련)
@@ -61,7 +61,7 @@ mv yona-1.3.0/ yona
  mv application-logger.xml.default application-logger.xml
  ```
 
-4. Yona 재시작
+**4. Yona 재시작**
  압축 풀었던 장소에 가서.. 환경변수 지정하고.. 요나를 실행시키면 됩니다.
  ```
  cd /yona
