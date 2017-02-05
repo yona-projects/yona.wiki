@@ -64,7 +64,7 @@ mv yona-1.3.0/ yona
 
 **4. Yona 재시작**
 
- - 압축 풀었던 장소에 가서.. 환경변수 지정하고.. 요나를 실행시키면 됩니다.
+ - 압축 풀었던 장소에 가서.. 환경변수 지정하고.. Yona를 실행시키면 됩니다.
  - YONA_DATA에는 Yona 데이터 모아둔 폴더 위치를 절대경로로 넣으시면 됩니다.
  
  ```
@@ -72,7 +72,7 @@ mv yona-1.3.0/ yona
  YONA_DATA=/yona_data;export YONA_DATA
  bin/yona
  ```
- - /yona/bin/에 가서 바로 yona 실행하면 DB 접속 오류나요 ^^: bin 디렉토리보다 한계단 위에서 실행하세요.
+ - /yona/bin/에 가서 바로 yona 실행하면 DB 접속 오류나요 ^^; bin 디렉토리보다 한계단 위에서 실행하세요.
 
 ### 참고 : Yona 문서 (릴리즈, 업그레이드 방법) 
  - https://github.com/yona-projects/yona/releases/tag/v1.3.0
