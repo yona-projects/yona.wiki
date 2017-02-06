@@ -38,6 +38,9 @@ Welcome to the yona wiki!
  * [[Yona 메일서버 설정|Yona 메일서버 설정]]
  * [[첨부파일 최대 용량 수정하기|첨부파일 최대 용량 수정하기]]
 
+* 기타 Yona 설정하기
+ * [Yona 소셜 로그인 설정하기](https://repo.yona.io/yona-projects/yona-help/post/3) - Google, Github
+
 ### Yona 관리 방법
  2. [[Yona 데이터 백업|Yona 데이터 백업]] 
  3. [[MariaDB 재시작 방법|MariaDB 재시작 방법]]
