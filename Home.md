@@ -52,5 +52,4 @@ Welcome to the yona wiki!
  * [[Linux|부팅 시 Yona 자동 실행하기(리눅스)]]
  * [Windows (서비스 등록)](https://repo.yona.io/hyunseogi/JHS_TEST/post/2)
  
-**ps.** Yona가 Yona 1.3이 되었습니다 ^^ 
-처음 사용하시는 분은 설치하기, 이후 사용하시는 분은 업데이트부터 읽어주시면 됩니다.
+**ps.** Yona가 Yona 1.3이 되었습니다. 처음 사용하시는 분은 차근차근 읽어보세요. ^^
