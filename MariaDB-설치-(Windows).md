@@ -36,6 +36,15 @@ Windows 에 MariaDB 설치 방법이 일부 Linux 용과 다른 부분이 있어
    innodb_large_prefix=on
   ```
 
+메모리를 조금 더 쓰고 성능을 높이고자 한다면 [mysqld] 항목 하단에 쿼리 캐시 옵션도 추가로 설정해주세요.
+
+```
+   query_cache_type = 1
+   query_cache_size = 10M
+   query_cache_min_res_unit = 2k
+```
+query_cache_size 사이지는 1M ~ 10M 사이정도로 시작하는걸 권장합니다. 테스트 결과 Yona에서는 최대 10M면 캐시가 충분히 좋은 비율로 히트(hit)하는걸 확인했습니다.
+
 
  * MariaDB 서비스 재시작
    - DB 설치가 완료되면서 서비스가 자동 실행되므로 상기에 설정한 my.ini 의 내용을 적용하기 위해 서비스를 재시작해야 합니다.
