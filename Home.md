@@ -42,13 +42,14 @@ Welcome to the yona wiki!
  * [Yona 소셜 로그인 설정하기](https://repo.yona.io/yona-projects/yona-help/post/3) - Google, Github
 
 ### Yona 관리 방법
- 2. [[Yona 데이터 백업|Yona 데이터 백업]] 
- 3. [[MariaDB 재시작 방법|MariaDB 재시작 방법]]
- 4. [[MariaDB 767 byte 에러 대책|MariaDB 767 byte 에러 대책]]
- 5. [[MariaDB 백업 및 이전/복구 방법 | DB 백업 및 이전 복구 방법 ]]
- 6. [[Yona 종료하기|Yona 종료하기]]
- 7. 부팅 시 Yona 자동 실행하기
-    * [[Linux|부팅 시 Yona 자동 실행하기(리눅스)]]
-    * [Windows (서비스 등록)](https://repo.yona.io/hyunseogi/JHS_TEST/post/2)
+* [[Yona 데이터 백업|Yona 데이터 백업]] 
+* MariaDB 관리하기 
+ * [[MariaDB 재시작 방법|MariaDB 재시작 방법]]
+ * [[MariaDB 767 byte 에러 대책|MariaDB 767 byte 에러 대책]]
+ * [[MariaDB 백업 및 이전/복구 방법 | DB 백업 및 이전 복구 방법 ]]
+* [[Yona 종료하기|Yona 종료하기]]
+* 부팅 시 Yona 자동 실행하기
+ * [[Linux|부팅 시 Yona 자동 실행하기(리눅스)]]
+ * [Windows (서비스 등록)](https://repo.yona.io/hyunseogi/JHS_TEST/post/2)
  
 **ps.** Yona 1.3으로 버전업하면서 변동사항이 많이 생겼습니다. 곧 수정하겠습니다. ^^v
