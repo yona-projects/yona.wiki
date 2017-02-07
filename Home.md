@@ -45,7 +45,7 @@ Welcome to the yona wiki!
 * MariaDB 관리하기 
  * [[MariaDB 재시작 방법|MariaDB 재시작 방법]]
  * [[MariaDB 767 byte 에러 대책|MariaDB 767 byte 에러 대책]]
- * [[MariaDB 백업 및 이전/복구 방법 | DB 백업 및 이전 복구 방법 ]]
+ * [MariaDB 백업 및 이전/복구 방법](https://github.com/yona-projects/yona/wiki/DB-%EB%B0%B1%EC%97%85-%EB%B0%8F-%EC%9D%B4%EC%A0%84-%EB%B3%B5%EA%B5%AC-%EB%B0%A9%EB%B2%95)
 * [[Yona 종료하기|Yona 종료하기]]
 * 부팅 시 Yona 자동 실행하기
  * [[Linux|부팅 시 Yona 자동 실행하기(리눅스)]]
