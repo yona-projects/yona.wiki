@@ -1,3 +1,5 @@
+* [Yona 업그레이드(공식문서)](https://github.com/yona-projects/yona/blob/master/docs/ko/yona-upgrade.md)
+
 ### Yobi 업그레이드 방법
 
 * [[yobi 0.7x 에서 yobi 0.8.x 로 업그레이드 하기|yobi 0.7x 에서 yobi 0.8.x 로 업그레이드 하기]]
@@ -7,7 +9,7 @@
 
 * **주의사항!** `repo`와 `uploads` 디렉터리를 삭제하거나 덮어쓰지 않도록 주의하세요!
 
-* 참고 : [Yona 1.0.4에서 1.1로 업그레이드 하기](https://github.com/yona-projects/yona/issues/100)
+* 참고 : [Yona 1.0.4에서 1.1로 업그레이드 하기(깃 허브 이슈)](https://github.com/yona-projects/yona/issues/100)
 
 ### [[Yona 1.2에서 1.3으로 업그레이드 하기|Yona 1.3으로 업그레이드 하기]]
 
