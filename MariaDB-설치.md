@@ -73,7 +73,7 @@ innodb_file_format_max=barracuda
 innodb_large_prefix=on
 ```
 
-메모리를 조금 더 쓰고 성능을 높이고자 한다면 쿼리 캐시 옵션도 추가로 설정해주세요.
+메모리를 조금 더 쓰고 성능을 높이고자 한다면 [mysqld] 항목 하단에 쿼리 캐시 옵션도 추가로 설정해주세요.
 
 ```
    query_cache_type = 1
