@@ -6,6 +6,7 @@ Welcome to the yona wiki!
 * 개발 중인 Yona의 모습 : http://repo.yona.io
 * Yona 프로젝트 공식 사이트 : http://yona.io
 * Yona 사용자그룹 채널 : [Telegram Group Chat](https://telegram.me/joinchat/A-3VSTyfpszxjOcW2IzR2g)
+* Yona 최신 릴리즈 다운로드 : https://github.com/yona-projects/yona/releases
 
 ### 읽어보기
 * [[Yona가 무엇인가?|Yona가 무엇인가?]]
