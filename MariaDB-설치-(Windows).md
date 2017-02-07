@@ -86,6 +86,7 @@ SHOW VARIABLES WHERE Variable_name LIKE 'character\_set\_%' OR Variable_name LIK
  * DB 생성 UTF8 확장문자열을 저장할 수 있는 포맷으로 지정해서 생성합니다.
   ```
    set global innodb_file_format = BARRACUDA;
+   set global innodb_file_format_max = BARRACUDA;
    set global innodb_large_prefix = ON;
 
    create database yona
