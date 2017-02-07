@@ -29,6 +29,7 @@ DB 생성 UTF8 확장문자열을 저장할 수 있는 포맷으로 지정해서
 
 ```
 set global innodb_file_format = BARRACUDA;
+set global innodb_file_format_max = BARRACUDA;
 set global innodb_large_prefix = ON;
 
 create database yona
@@ -68,6 +69,7 @@ init-connect='SET NAMES utf8mb4'
 character-set-server=utf8mb4
 lower_case_table_names=1
 innodb_file_format=barracuda
+innodb_file_format_max=barracuda
 innodb_large_prefix=on
 ```
 
