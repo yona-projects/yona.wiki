@@ -16,6 +16,8 @@ bin/yona&
 
 /yona 위치에 yona_start 로 만들었습니다.(유닉스에서는 확장자가 크게 의미가 없습니다)
 ```
+#!/bin/bash
+#이 스크립트는 요나 실행용 쉘 스크립트입니다.
 YONA_DATA=/yona_data;export YONA_DATA
 bin/yona&
 ```
