@@ -32,8 +32,10 @@ Windows 에 MariaDB 설치 방법이 일부 Linux 용과 다른 부분이 있어
    character-set-server=utf8mb4
    lower_case_table_names=1
    innodb_file_format=barracuda
+   innodb_file_format_max=barracuda
    innodb_large_prefix=on
   ```
+
 
  * MariaDB 서비스 재시작
    - DB 설치가 완료되면서 서비스가 자동 실행되므로 상기에 설정한 my.ini 의 내용을 적용하기 위해 서비스를 재시작해야 합니다.
