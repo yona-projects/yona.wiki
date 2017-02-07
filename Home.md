@@ -41,7 +41,7 @@ Welcome to the yona wiki!
  * [[소셜 로그인 설정하기|소셜 로그인 설정하기]]
 
 ### Yona 관리 방법
-* [[Yona 데이터 백업|Yona 데이터 백업]] 
+* [Yona 데이터 백업](https://github.com/yona-projects/yona/blob/master/docs/ko/yona-backup-restore.md)
 * MariaDB 관리하기 
  * [[MariaDB 재시작 방법|MariaDB 재시작 방법]]
  * [[MariaDB 767 byte 에러 대책|MariaDB 767 byte 에러 대책]]
