@@ -40,9 +40,6 @@ Welcome to the yona wiki!
  * [[첨부파일 최대 용량 수정하기|첨부파일 최대 용량 수정하기]]
  * [[소셜 로그인 설정하기|소셜 로그인 설정하기]]
 
-* 기타 Yona 설정하기
- * [소셜 로그인 API 설정하기](https://repo.yona.io/yona-projects/yona-help/post/3) - Google, Github
-
 ### Yona 관리 방법
 * [[Yona 데이터 백업|Yona 데이터 백업]] 
 * MariaDB 관리하기 
