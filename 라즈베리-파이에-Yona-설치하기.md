@@ -1,6 +1,6 @@
 ## I. 라즈베리 파이에 라즈비안 설치하기
 **1. PC에서 SD카드 FAT32 타입 포맷**
- - SDFomatter나 기타 도구 이용해도 무방합니다. 하지만 메인 파티션이 FAT32에서 기동하므로 그것은 지켜주셔야 합니다.
+ - SDFomatter나 기타 도구를 이용해도 무방합니다. 하지만 메인 파티션이 FAT32에서 기동하므로 그것은 지켜주셔야 합니다.
 
 **2. [Noobs](https://www.raspberrypi.org/downloads/noobs/)를 받아서 압축을 푼 후 SD카드에 넣기**
 
