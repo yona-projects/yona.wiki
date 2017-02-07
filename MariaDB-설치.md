@@ -73,4 +73,13 @@ innodb_file_format_max=barracuda
 innodb_large_prefix=on
 ```
 
+메모리를 조금 더 쓰고 성능을 높이고자 한다면 쿼리 캐시 옵션도 추가로 설정해주세요.
+
+```
+   query_cache_type = 1
+   query_cache_size = 10M
+   query_cache_min_res_unit = 2k
+```
+query_cache_size 사이지는 1M ~ 10M 사이정도로 시작하는걸 권장합니다. 테스트 결과 Yona에서는 최대 10M면 캐시가 충분히 좋은 비율로 히트(hit)하는걸 확인했습니다.
+
 꼭 /etc 아래가 아니더라도 [my.cnf 위치 탐색순서](https://mariadb.com/kb/en/mariadb/configuring-mariadb-with-mycnf/) 를 보고 적당한 곳에 my.cnf 파일을 만들어서 넣어도 무방하다고 알려져 있습니다. (Mac OS 유저는 우선은 위 설명대로 해주세요. 추가 확인이 필요합니다)
