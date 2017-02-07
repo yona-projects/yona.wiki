@@ -3,7 +3,7 @@ Yona는 기본적으로 다음 2단계로 설치됩니다.
 1. MariaDB 설치
   * [[Linux|MariaDB 설치]]
   * [[Windows|MariaDB 설치 (Windows)]]
-2. [[Yona 설치|Yona 설치]]
+2. [[Yona 설치(1.2 이하 버전)|Yona 설치]]
 3. [Yona 1.3 설치(공식문서)](https://github.com/yona-projects/yona/blob/master/docs/ko/install-yona-server.md)
 
 Yona는 앞으로 기본DB를 MariaDB를 사용할 예정입니다. 다만 Yona 1.0 기준으로 yona-h2.zip 을 따로 제공합니다.
