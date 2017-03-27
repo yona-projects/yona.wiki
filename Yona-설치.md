@@ -3,7 +3,7 @@ wget으로 받아서 unzip으로 압축을 푼다면 미리 다운로드 링크 
 
 예)
 
-    wget https://github.com/yona-projects/yona/releases/download/v1.0.0/yona.zip
+    wget https://github.com/yona-projects/yona/releases/download/v1.4.1/yona.zip
     unzip yona.zip
 
 ### application.conf 파일등 생성하기
