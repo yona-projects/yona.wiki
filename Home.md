@@ -22,6 +22,7 @@ Welcome to the yona wiki!
   * [[Yona 설치하기|Yona 설치하기]]
   * [소스코드를 직접 내려 받아서 실행하기](https://repo.yona.io/yona-projects/yona/post/5)
   * [[라즈베리 파이에 Yona 설치하기|라즈베리 파이에 Yona 설치하기]] - 리눅스 환경에서의 설치
+  * [Kenu 님의 Yona 설치 동영상](https://www.youtube.com/watch?v=B3Q2FVXZWBM) - Amazon AWS + nginx
 
 * [[Yona 업그레이드|Yona 업그레이드]]
   * [[yobi 0.7x 에서 yobi 0.8.x 로 업그레이드 하기|yobi 0.7x 에서 yobi 0.8.x 로 업그레이드 하기]]
