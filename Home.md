@@ -56,5 +56,3 @@ Welcome to the yona wiki!
 
 * [repo.yona.io 서버 구성 사례](https://repo.yona.io/yona-projects/yona-help/post/5)
 * [[Yona 개발 원칙과 철학]]
-
-**ps.** Yona가 1.3이 되었습니다. 처음 사용하시는 분은 차근차근 읽어보세요. ^^
