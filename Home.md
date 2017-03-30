@@ -4,9 +4,9 @@ Welcome to the yona wiki!
 
 ### 참고 사이트
 * Yona 프로젝트 공식 사이트 : http://yona.io
- * 개발 중인 Yona의 모습 : http://repo.yona.io
- * Yona 다운로드 : https://github.com/yona-projects/yona/releases
- * Yona Help : https://repo.yona.io/yona-projects/yona-help
+  * 개발 중인 Yona의 모습 : http://repo.yona.io
+  * Yona 다운로드 : https://github.com/yona-projects/yona/releases
+  * Yona Help : https://repo.yona.io/yona-projects/yona-help
 * Yona 사용자그룹 채널 : [Telegram Group Chat](https://telegram.me/joinchat/A-3VSTyfpszxjOcW2IzR2g)
 * Yona 공식 문서 저장소 : [한국어 버전](https://github.com/yona-projects/yona/tree/master/docs/ko)
 
@@ -19,37 +19,37 @@ Welcome to the yona wiki!
 
 ### Yona 설치 및 업그레이드 
 * Yona 설치하기
- * [[Yona 설치하기|Yona 설치하기]]
- * [소스코드를 직접 내려 받아서 실행하기](https://repo.yona.io/yona-projects/yona/post/5)
- * [[라즈베리 파이에 Yona 설치하기|라즈베리 파이에 Yona 설치하기]] - 리눅스 환경에서의 설치
+  * [[Yona 설치하기|Yona 설치하기]]
+  * [소스코드를 직접 내려 받아서 실행하기](https://repo.yona.io/yona-projects/yona/post/5)
+  * [[라즈베리 파이에 Yona 설치하기|라즈베리 파이에 Yona 설치하기]] - 리눅스 환경에서의 설치
 
 * [[Yona 업그레이드|Yona 업그레이드]]
- * [[yobi 0.7x 에서 yobi 0.8.x 로 업그레이드 하기|yobi 0.7x 에서 yobi 0.8.x 로 업그레이드 하기]]
- * [[Yobi에서 Yona로 업그레이드|Yobi에서 Yona로 업그레이드]]
- * [[Yona 1.3으로 업그레이드 하기|Yona 1.3으로 업그레이드 하기]] **(중요!!)**
+  * [[yobi 0.7x 에서 yobi 0.8.x 로 업그레이드 하기|yobi 0.7x 에서 yobi 0.8.x 로 업그레이드 하기]]
+  * [[Yobi에서 Yona로 업그레이드|Yobi에서 Yona로 업그레이드]]
+  * [[Yona 1.3으로 업그레이드 하기|Yona 1.3으로 업그레이드 하기]] **(중요!!)**
 
 ### Yona 설정하기
 * Yona 환경변수 설정하기 - 실행 전 적용하는 환경변수
- * [[YONA_HOME 설정 (v1.3 이전 버전)|YONA_HOME 설정 (v1.3 이전 버전)]] - Yona 위치 지정
- * [[YONA_DATA 설정 (v1.3 이후 버전)|YONA_DATA 설정 (v1.3 이후 버전)]] - Yona 사용자 데이터 위치 지정
- * [[자바 환경 변수 설정|자바 환경 변수 설정]] - 사용 메모리 용량 범위 지정
- * [[사용 포트 변경하기|사용 포트 변경하기]] - 기본값 9000에서 변경
+  * [[YONA_HOME 설정 (v1.3 이전 버전)|YONA_HOME 설정 (v1.3 이전 버전)]] - Yona 위치 지정
+  * [[YONA_DATA 설정 (v1.3 이후 버전)|YONA_DATA 설정 (v1.3 이후 버전)]] - Yona 사용자 데이터 위치 지정
+  * [[자바 환경 변수 설정|자바 환경 변수 설정]] - 사용 메모리 용량 범위 지정
+  * [[사용 포트 변경하기|사용 포트 변경하기]] - 기본값 9000에서 변경
 
 * application.conf 파일 설정하기 - 수정 후 Yona 재실행 필요(가급적 종료 후 수정)
- * [[Yona 메일서버 설정|Yona 메일서버 설정]]
- * [[첨부파일 최대 용량 수정하기|첨부파일 최대 용량 수정하기]]
- * [[소셜 로그인 설정하기|소셜 로그인 설정하기]]
+  * [[Yona 메일서버 설정|Yona 메일서버 설정]]
+  * [[첨부파일 최대 용량 수정하기|첨부파일 최대 용량 수정하기]]
+  * [[소셜 로그인 설정하기|소셜 로그인 설정하기]]
 
 ### Yona 관리 방법
 * [Yona 데이터 백업](https://github.com/yona-projects/yona/blob/master/docs/ko/yona-backup-restore.md)
 * MariaDB 관리하기 
- * [[MariaDB 재시작 방법|MariaDB 재시작 방법]]
- * [[MariaDB 767 byte 에러 대책|MariaDB 767 byte 에러 대책]]
- * [[MariaDB 백업 및 이전 복구 방법|DB 백업 및 이전 복구 방법]]
+  * [[MariaDB 재시작 방법|MariaDB 재시작 방법]]
+  * [[MariaDB 767 byte 에러 대책|MariaDB 767 byte 에러 대책]]
+  * [[MariaDB 백업 및 이전 복구 방법|DB 백업 및 이전 복구 방법]]
 * [[Yona 종료하기|Yona 종료하기]]
 * 부팅 시 Yona 자동 실행하기
- * [[Linux|부팅 시 Yona 자동 실행하기(리눅스)]]
- * [Windows (서비스 등록)](https://repo.yona.io/hyunseogi/JHS_TEST/post/2)
+  * [[Linux|부팅 시 Yona 자동 실행하기(리눅스)]]
+  * [Windows (서비스 등록)](https://repo.yona.io/hyunseogi/JHS_TEST/post/2)
 * [[관리자 암호를 잊어버렸을 때]]
 
 ### 기타
