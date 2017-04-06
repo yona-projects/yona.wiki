@@ -79,6 +79,18 @@ mv yona-1.3.0/ yona
   - 하위 폴더의 기록이나 여타 측면을 원활하게 하기 위해서입니다.
   - 글쓴이는 /home 디렉토리 아래의 일반 계정 폴더에 넣고 일반계정 권한으로 실행을 권합니다. (서버 보안상.. 루트 권한으로 도는 프로그램이 많으면 좋지 않으니까요)
 
+### H2 버전 추가사항
+**1. JDBC URL 절대 경로로 변경**
+실행영역과 데이터영역이 분리되어 상대경로로 지정된 H2 경로는 실행영역부터 시작합니다. 따라서 H2 파일을 찾지 못하는 문제가 발생하는데, 이를 해결하기 위해 JDBC URL을 상대 경로가 아닌 데이터 영역의 절대 경로로 수정합니다.
+
+**예) 데이터영역(YONA_DATA)이 /yona_data 일때**
+1. Yona 종료
+2. conf/application.conf 열기
+3. JDBC URL 의 H2 경로를 절대경로로 변경 (편의상 DB 옵션제외)
+  - 변경 전: `db.default.url="jdbc:h2:file:./yona"`
+  - 변경 후: `db.default.url="jdbc:h2:file:/yona_data/yona"`
+4. Yona 기동
+
 ### 참고 : Yona 문서 (릴리즈, 업그레이드 방법) 
  - https://github.com/yona-projects/yona/releases/tag/v1.3.0
  - https://github.com/yona-projects/yona/blob/master/docs/ko/yona-upgrade.md
