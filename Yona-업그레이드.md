@@ -1,4 +1,4 @@
-* [Yona 업그레이드(공식문서)](https://github.com/yona-projects/yona/blob/master/docs/ko/yona-upgrade.md)
+* [Yona 업그레이드(공식문서)](https://github.com/yona-projects/yona/blob/master/docs/ko/yona-upgrade.md) - 1.3버전 이상은 이렇게!!
 
 ### Yobi 업그레이드 방법
 
