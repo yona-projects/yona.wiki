@@ -7,11 +7,11 @@ YONA_DATA=/home/pi/yona_data
 
 # Sync & Shutdown Yona
 sudo sync
-sudo sync
+sudo sleep 1
 sudo pid=`ps -ef | grep java | grep com.typesafe.play | awk '{print $2}'`
 sudo kill $pid
 sudo sync
-sudo sync
+sudo sleep 1
 
 # Paser for Latest Version Yona Address Link
 wget https://github.com/yona-projects/yona/releases/latest
