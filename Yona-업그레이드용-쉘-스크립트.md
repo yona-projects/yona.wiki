@@ -17,7 +17,7 @@ sudo sleep 1
 
 # Paser for Latest Version Yona Address Link
 wget https://github.com/yona-projects/yona/releases/latest
-cat ./latest | grep '\<href="/yona.*.bin.zip\>' | grep -v 'h2' | cut -f 2 -d "\""                                                                                                                                                              > downlink.yona
+cat ./latest | grep '\<href="/yona.*.bin.zip\>' | grep -v 'h2' | cut -f 2 -d "\"" > downlink.yona
 rm ./latest
 INPUT=`cat ./downlink.yona`
 echo "https://github.com"$INPUT > downlink.yona
