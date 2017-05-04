@@ -8,7 +8,8 @@ YONA_DATA=/home/pi/yona_data
 # Sync & Shutdown Yona
 sudo sync
 sudo sync
-sudo killall java
+sudo pid=`ps -ef | grep java | grep com.typesafe.play | awk '{print $2}'`
+sudo kill $pid
 sudo sync
 sudo sync
 
