@@ -2,6 +2,8 @@
 ```
 #!/bin/bash
 
+# Script Version 20170504 by Minishanell 
+
 # Setting for YONA_DATA
 YONA_DATA=/home/pi/yona_data
 
