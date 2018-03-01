@@ -18,6 +18,14 @@ mysqldump yona -uyona -p암호 > backup.sql
 - mysql yona -uroot < backup.sql
 - Yona 재시작
 
+
+```
+create database yona
+DEFAULT CHARACTER SET utf8mb4
+DEFAULT COLLATE utf8mb4_bin;
+
+GRANT ALL ON yona.* to 'yona'@'localhost';
+```
 로그 예)
 ```
 Welcome to the MariaDB monitor.  Commands end with ; or \g.
