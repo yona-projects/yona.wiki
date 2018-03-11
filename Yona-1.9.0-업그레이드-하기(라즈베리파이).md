@@ -20,8 +20,9 @@ sudo mysqldump -uyona -p12345678 -A > yona.sql
 그리고 가장 처음 나왔던 아래 패키지를 삭제하니.. 관련 패키지가 싹 지워졌답니다.
 이후 찌꺼기 패키지도 지워줍니다.
 ```
-- sudo apt-get remove mariadb-client-10.0
-- sudo apt-get autoremove
+- sudo service mysql stop   --> 서비스 멈추고
+- sudo apt-get remove mariadb-client-10.0  --> 패키지 지우고
+- sudo apt-get autoremove  --> 패키지 의존성 뒷정리
 ```
 이렇게 하고 새로 설치를 하려고 하니,
 MariaDB가 현재 10.0 버전에서 그대로 패키지가 유지됨을 알게 되어
@@ -35,7 +36,7 @@ MariaDB가 현재 10.0 버전에서 그대로 패키지가 유지됨을 알게 �
 - sudo nano /etc/apt/sources.list.d/raspi.list -- 마찬가지
 ```
 소스리스트를 stretch로 변경하면 패키지 리스트가 바뀌면서 업데이트를 할 수 있게 됩니다.
-이후 아래 명령을 입력하면 어마어마한 수가 업데이트가 일어납니다.
+이후 아래 명령을 입력하면 어마어마한 수가 업데이트가 일어납니다. 이후 재부팅!
 ```
 - sudo apt-get update
 - sudo apt-get upgrade
@@ -46,6 +47,7 @@ MariaDB가 현재 10.0 버전에서 그대로 패키지가 유지됨을 알게 �
 - sudo apt-get install mariadb-server
 ```
 이제 설치를 하면 MariaDB가 10.1로 세팅됩니다!
+재부팅!!
 ```
 ### 5. Yona 업그레이드
 
