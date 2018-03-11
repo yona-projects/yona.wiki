@@ -39,3 +39,22 @@ sudo mysqldump -uyona -p12345678 -A > yona.sql
 - sudo apt-get update
 - sudo apt-get upgrade
 - sudo apt-get autoremove
+
+### 4. MariaDB 업데이트(재설치) 10.1로 설치
+
+- sudo apt-get install mariadb-server
+```
+이제 설치를 하면 MariaDB가 10.1로 세팅됩니다!
+```
+### 5. Yona 업그레이드
+
+```
+MariaDB가 설치가 완료되었기에, 이제 Yona를 업데이트합니다.
+받아서 압축해제 후, 환경설정값과 같이 실행하시면 됩니다.
+```
+```
+./upgrade_yona  --> 전에 만든 자동설치 스크립트
+sudo cp ./yona_start ./yona-1.9.0   --> 환경설정값이 들어있는 스크립트 복사
+cd ./yona-1.9.0
+./yona_start
+```
