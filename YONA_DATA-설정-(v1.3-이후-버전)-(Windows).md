@@ -5,7 +5,7 @@
 * Yona 서버의 실행전, 사용자변수를 지정해주시거나, 쉘 환경변수 기본값에 넣어주시면 됩니다.
 
 
-Yona를 실행시 (사용자 데이터가 Y:\yona_data로 가정)
+Yona를 실행시 (사용자 데이터가 Y:\yona_data로 가정, 저는 yona-data가 NAS에 네트워크 드라이브로 연결되어있습니다. C:, D: 등 관계 없습니다.)
 * Yona data 위치  
 ![1](https://user-images.githubusercontent.com/25476922/37266357-fa865d10-25fc-11e8-962c-6f145f91b94c.JPG)
 
