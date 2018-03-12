@@ -9,6 +9,7 @@ Yona를 실행시 (사용자 데이터가 Y:\yona_data로 가정)
 * Yona data 위치  
 ![1](https://user-images.githubusercontent.com/25476922/37266357-fa865d10-25fc-11e8-962c-6f145f91b94c.JPG)
 
+실행 방법
 예시)  
 ```
 SET YONA_DATA=Y:\yona-data  
