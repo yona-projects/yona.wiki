@@ -6,8 +6,9 @@
 
 
 Yona를 실행시 (사용자 데이터가 Y:\yona_data로 가정)
-* Yona data 위치
+* Yona data 위치  
 ![1](https://user-images.githubusercontent.com/25476922/37266357-fa865d10-25fc-11e8-962c-6f145f91b94c.JPG)
+
 예시)  
 ```
 SET YONA_DATA=Y:\yona-data  
@@ -19,7 +20,7 @@ yona.bat
 
 ### 쉘 스크립트로 만들어 실행하기
 
-매번 실행시마다 이렇게 하기가 힘들어서 yona 위치에 yona_start.bat 로 만들었습니다.
+매번 실행시마다 이렇게 하기가 힘들어서 yona 위치에 yona_start.bat 로 만들었습니다.  
 ![image](https://user-images.githubusercontent.com/25476922/37266365-047a0d26-25fd-11e8-8d90-bb492d2f3788.png)
 ```
 @title YONA Server  
