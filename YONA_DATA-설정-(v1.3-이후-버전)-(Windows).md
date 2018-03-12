@@ -19,11 +19,11 @@ yona.bat
 
 ### 쉘 스크립트로 만들어 실행하기
 
-매번 실행시마다 이렇게 하기가 힘들어서 /yona 위치에 yona_start.bat 로 만들었습니다.
+매번 실행시마다 이렇게 하기가 힘들어서 yona 위치에 yona_start.bat 로 만들었습니다.
 
-@title YONA Server
-
-SET YONA_DATA=Y:\yona-data
-cd\
-cd C:\yona\yona-1.9.0\bin
-yona.bat
+@title YONA Server  
+  
+SET YONA_DATA=Y:\yona-data  
+cd\  
+cd C:\yona\yona-1.9.0\bin  
+yona.bat  
