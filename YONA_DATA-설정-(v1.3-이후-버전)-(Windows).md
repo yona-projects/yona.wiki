@@ -9,12 +9,13 @@ Yona를 실행시(yona의 압축 푼 위치가 /yona, 사용자 데이터가 /yo
 * Yona data 위치
 
 * Yona 위치
-> 
+
+``
 SET YONA_DATA=Y:\yona-data
 cd\
 cd C:\yona\yona-1.9.0\bin
 yona.bat
-> 
+``
 이렇게 차례로 실행합니다.
 
 
