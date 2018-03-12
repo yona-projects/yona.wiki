@@ -21,7 +21,7 @@ yona.bat
 ### 배치bat 파일로 만들어 실행하기
 
 매번 실행시마다 이렇게 하기가 힘들어서 yona 위치에 yona_start.bat 로 만들었습니다.  
-비정상적으로 종료되었을 경우 RUNNING_PID 파일이 남는데 이 파일이 있으면 실행이 안되서 del을 추가 했습니다.
+비정상적으로 종료되었을 경우 RUNNING_PID 파일이 남는데 이 파일이 있으면 실행이 안되서 del을 추가 했습니다.  
 ![image](https://user-images.githubusercontent.com/25476922/37269691-0d94669c-260f-11e8-840a-244db517475e.png)
 
 ```
