@@ -18,7 +18,7 @@ yona.bat
 ```
 이렇게 차례로 실행합니다.
 
-### 쉘 스크립트로 만들어 실행하기
+### 배치bat 파일로 만들어 실행하기
 
 매번 실행시마다 이렇게 하기가 힘들어서 yona 위치에 yona_start.bat 로 만들었습니다.  
 ![image](https://user-images.githubusercontent.com/25476922/37266365-047a0d26-25fd-11e8-8d90-bb492d2f3788.png)
