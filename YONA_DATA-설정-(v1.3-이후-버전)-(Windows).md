@@ -8,12 +8,12 @@
 ### Yona를 실행시 (사용자 데이터가 \yona_data로 가정)
 * Yona data 위치
 
-예시)
-1. SET YONA_DATA=Y:\yona-data
-2. cd\
-3. cd C:\yona\yona-1.9.0\bin
-4. yona.bat
 
+예시)  
+SET YONA_DATA=Y:\yona-data  
+cd\  
+cd C:\yona\yona-1.9.0\bin  
+yona.bat  
 
 이렇게 차례로 실행합니다.
 
