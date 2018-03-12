@@ -5,9 +5,8 @@
 * Yona 서버의 실행전, 사용자변수를 지정해주시거나, 쉘 환경변수 기본값에 넣어주시면 됩니다.
 
 
-### Yona를 실행시 (사용자 데이터가 \yona_data로 가정)
+Yona를 실행시 (사용자 데이터가 Y:\yona_data로 가정)
 * Yona data 위치
-
 
 예시)  
 SET YONA_DATA=Y:\yona-data  
