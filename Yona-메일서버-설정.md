@@ -29,3 +29,28 @@ smtp.archive.size = 5
 
  * 해당 값을 메일서버에 맞게 운영하면 된다고 합니다.
  * 개발자님께서 발신만을 목적으로 한다면, DNS에 등록해두고 로컬 sendmail로 돌려도 간다고 하시네요.
+
+
+
+### 수신된 메일 하단의 'YONA' 링크 설정
+* 요나에서 이슈 등록이나 변경시 자동 발송되는 이메일의 하단에 'YONA'에서 자세히 보거나 혹은 이 메일에 직접 회신하실 수도 있습니다. 링크가 있습니다.
+* 기본적으로는 설정되어있지 않습니다.
+* 위에서와 마찬가지로  /yona/conf/application.conf 파일을 수정합니다.
+
+**기본값**
+```
+# Components used to construct the URL to this application.
+application.scheme="http"
+# application.hostname="www.yourdomain.com"
+# application.port="8080"
+```
+
+**변경 예시**
+- 현재 서버로 접근되는 주소의 정보들로 변경해주시면 됩니다.
+```
+# Components used to construct the URL to this application.
+application.scheme="http"
+application.hostname="q***on.d***ns.o*g"
+application.port="9**0"
+```  
+
