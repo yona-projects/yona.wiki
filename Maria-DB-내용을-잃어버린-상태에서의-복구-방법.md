@@ -40,6 +40,12 @@ git clone /backup/repo/JeongJun/translation
 ```
 하시면 현재 명령 실해 폴더(/home 으로 가정) 아래로 소스코드들이 되살아난 것이 보이실 겁니다.
 
+방법3 - 개발자 PC로부터 서버 코드 저장소 복구
+---
+Yona 에 프로젝트를 만드시고 가장 최신 소스코드를 가지고 있는 개발자가 자신의 local pc의 소스 코드를 해당 프로젝트로 push 합니다.
+```
+git push --mirror new-remote-url
+```
 
 기타
 ---
