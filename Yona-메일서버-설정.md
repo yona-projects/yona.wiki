@@ -25,6 +25,33 @@ smtp.archive.size = 5
   - 구글은 SMTP로 날리는 것을 보안관계상 안전하지 않은 앱이라고 합니다. 관리자로 메일 발신해보면, 구글로 무시무시한 메일이 날아옵니다.
   - 그냥 가볍게 무시하고 https://support.google.com/accounts/answer/6010255?hl=ko 에서 허용해주면, 이후 잘 돌아갑니다. ^^;
 
+### TLS(587 port)로 설정하는 방법
+ 1. ./yona/conf/application.conf 파일 수정하기
+```
+# Mailer
+# ~~~~~~
+# You have to configure SMTP to send mails.
+# Example settings, it assume that you use gamil smtp
+smtp.host = smtp.gmail.com // 587 포트를 사용하는 smtp 호스트 정보를 기입해주세요
+smtp.port = 587
+#smtp.ssl = true // 주석으로 처리하거나 이 라인을 삭제해주세요
+smtp.auth = true
+smtp.startssl = true // (필수)이 항목을 true로 설정하지 않으면 메일이 발송되지 않습니다
+smtp.user = yourEmailId // "yona@gmail.com" 형식과 같은 이메일 주소 전체를 기입해주세요 
+# Be careful!!! Not to leak password
+smtp.password = "yourEmailPassword"
+smtp.domain = "" // double quotation으로 설정합니다
+#true to use mock mailer for testing, false for using real mail server
+smtp.mock = false
+# optional, size of mail archive for tests, default: 5
+smtp.archive.size = 5
+```
+ 2. 주의사항
+  - Yona에서 사용중인 Play-2-Mailplugin(https://github.com/schleichardt/Play-2-Mailplugin) 0.9.1 버전 특성상 "smtp.ssl" 항목을 true로 설정할 경우 smtp 포트가 467로 고정되어버리는 이슈가 있습니다. 해당 이슈가 해결된 1.0.0 버전으로 업데이트를 하시고 위의 설정을 적용하셔도 무방합니다.(smtp.ssl를 사용하지 않는 위의 방법의 경우 포트 변경이 자유로움)
+  - smtp.user : 반드시 이메일 주소 전체를 기입해주세요(이메일 주소 전체를 안넣으면 메일 발송 시 오류가 발생하는 것을 확인했습니다)
+  - smtp.domain : ""(double quotation)으로 설정합니다.(위의 smtp.user 에서 도메인 부분을 기입하므로 비워주세요)
+
+
 ### 직접 메일 서버를 운영하는 경우
 
  * 해당 값을 메일서버에 맞게 운영하면 된다고 합니다.
