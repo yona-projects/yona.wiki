@@ -47,7 +47,7 @@ smtp.mock = false
 smtp.archive.size = 5
 ```
  2. 주의사항
-  - Yona에서 사용중인 Play-2-Mailplugin(https://github.com/schleichardt/Play-2-Mailplugin) 0.9.1 버전 특성상 "smtp.ssl" 항목을 true로 설정할 경우 smtp 포트가 467로 고정되어버리는 이슈가 있습니다. 해당 이슈가 해결된 1.0.0 버전으로 업데이트를 하시고 위의 설정을 적용하셔도 무방합니다.(smtp.ssl를 사용하지 않는 위의 방법의 경우 포트 변경이 자유로움)
+  - Yona에서 사용중인 Play-2-Mailplugin(https://github.com/schleichardt/Play-2-Mailplugin) 0.9.1 버전 특성상 "smtp.ssl" 항목을 true로 설정할 경우 smtp 포트가 465로 고정되어버리는 이슈가 있습니다. 해당 이슈가 해결된 1.0.0 버전으로 업데이트를 하시고 위의 설정을 적용하셔도 무방합니다.(smtp.ssl를 사용하지 않는 위의 방법의 경우 포트 변경이 자유로움)
   - smtp.user : 반드시 이메일 주소 전체를 기입해주세요(이메일 주소 전체를 안넣으면 메일 발송 시 오류가 발생하는 것을 확인했습니다)
   - smtp.domain : ""(double quotation)으로 설정합니다.(위의 smtp.user 에서 도메인 부분을 기입하므로 비워주세요)
 
