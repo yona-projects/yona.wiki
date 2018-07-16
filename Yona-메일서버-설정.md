@@ -51,7 +51,7 @@ smtp.archive.size = 5
   - smtp.user : 반드시 이메일 주소 전체를 기입해주세요(이메일 주소 전체를 안넣으면 메일 발송 시 오류가 발생하는 것을 확인했습니다)
   - smtp.domain : ""(double quotation)으로 설정합니다.(위의 smtp.user 에서 도메인 부분을 기입하므로 비워주세요)
 
-### pw 필요없는 SMTP 서버를 사용할 경우의 설정 예제
+### 암호(password) 필요없는 SMTP 서버를 사용할 경우의 설정 예제
 
 - backendsmtp.my-company.com: 예제용 가상의 smtp 서버명
 - my-company-domain.com: 예제용 가상의 회사 도메인
