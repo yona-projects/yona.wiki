@@ -51,6 +51,29 @@ smtp.archive.size = 5
   - smtp.user : 반드시 이메일 주소 전체를 기입해주세요(이메일 주소 전체를 안넣으면 메일 발송 시 오류가 발생하는 것을 확인했습니다)
   - smtp.domain : ""(double quotation)으로 설정합니다.(위의 smtp.user 에서 도메인 부분을 기입하므로 비워주세요)
 
+### pw 필요없는 SMTP 서버를 사용할 경우의 설정 예제
+
+- backendsmtp.my-company.com: 예제용 가상의 smtp 서버명
+- my-company-domain.com: 예제용 가상의 회사 도메인
+- smtp.user 는 yona 라는 이름의 계정으로 가정합니다.
+
+```
+# Mailer
+# ~~~~~~
+# You have to configure SMTP to send mails.
+# Example settings, it assume that you use gamil smtp
+smtp.host = backendsmtp.my-company.com
+smtp.port = 25
+smtp.ssl = false
+smtp.user = yona
+# Be careful!!! Not to leak password
+#smtp.password =  ""
+smtp.domain = my-company-domain.com
+#true to use mock mailer for testing, false for using real mail server
+smtp.mock = false
+# optional, size of mail archive for tests, default: 5
+smtp.archive.size = 5
+```
 
 ### 직접 메일 서버를 운영하는 경우
 
