@@ -2,7 +2,7 @@ Yona는 기본적으로 메일서버가 활성화되어 있지 않습니다.
 
 ### Gmail을 발송메일서버로 하는 방법
  1. ./yona/conf/application.conf 파일 수정하기
-```
+```shell
 # Mailer
 # ~~~~~~
 # You have to configure SMTP to send mails.
@@ -27,7 +27,7 @@ smtp.archive.size = 5
 
 ### TLS(587 port)로 설정하는 방법
  1. ./yona/conf/application.conf 파일 수정하기
-```
+```shell
 # Mailer
 # ~~~~~~
 # You have to configure SMTP to send mails.
@@ -57,7 +57,7 @@ smtp.archive.size = 5
 - my-company-domain.com: 예제용 가상의 회사 도메인
 - smtp.user 는 yona 라는 이름의 계정으로 가정합니다.
 
-```
+```shell
 # Mailer
 # ~~~~~~
 # You have to configure SMTP to send mails.
