@@ -56,6 +56,7 @@ Welcome to the yona wiki!
   * [Windows (서비스 등록)](https://repo.yona.io/hyunseogi/JHS_TEST/post/2)
 * [[관리자 암호를 잊어버렸을 때]]
 * [[Maria DB 내용을 잃어버린 상태에서의 복구 방법]]
+* [[게스트계정(Guest Account) 처리와 게스트 계정의 권한]]
 
 ### 기타
 
