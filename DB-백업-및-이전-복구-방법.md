@@ -12,22 +12,27 @@ mysqldump yona -uyona -p암호 > backup.sql
 복구
 --
 - Yona 중지
-- mysql -uroot -p암호
+- admin 계정으로 로그인
+```
+mysql -uroot -p암호
+```
 - drop database yona
+```
+drop databse yona;
+```
 - create database yona
-- grant
-- exit
-- mysql yona -uroot < backup.sql
-- Yona 재시작
-
-
 ```
 create database yona
 DEFAULT CHARACTER SET utf8mb4
 DEFAULT COLLATE utf8mb4_bin;
-
+```
+- grant
+```
 GRANT ALL ON yona.* to 'yona'@'localhost';
 ```
+- exit
+- mysql yona -uroot < backup.sql
+- Yona 재시작
 
 로그 예)
 ```
