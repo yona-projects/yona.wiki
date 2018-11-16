@@ -3,12 +3,11 @@ Welcome to the yona wiki!
 21세기 협업 개발 플랫폼 Yona에 오신 것을 환영합니다.
 
 ### 참고 사이트
-* Yona 프로젝트 공식 사이트 : http://yona.io
-  * 개발 중인 Yona의 모습 : http://repo.yona.io
-  * Yona 다운로드 : https://github.com/yona-projects/yona/releases
-  * Yona Help : https://repo.yona.io/yona-projects/yona-help
-* Yona 사용자그룹 채널 : [Telegram Group Chat](https://telegram.me/joinchat/A-3VSTyfpszxjOcW2IzR2g)
-* Yona 공식 문서 저장소 : [한국어 버전](https://github.com/yona-projects/yona/tree/master/docs/ko)
+* Yona 공식 사이트: http://yona.io
+  * Yona 데모서버: http://repo.yona.io
+  * Yona 다운로드: https://github.com/yona-projects/yona/releases
+* Yona 사용자그룹 채널: [Telegram Group Chat](https://telegram.me/joinchat/A-3VSTyfpszxjOcW2IzR2g)
+* Yona 개발 문서: [한국어 버전](https://github.com/yona-projects/yona/tree/master/docs/ko)
 
 ### 읽어보기
 * [[Yona가 무엇인가?|Yona가 무엇인가?]]
