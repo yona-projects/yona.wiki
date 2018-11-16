@@ -16,6 +16,7 @@ Welcome to the yona wiki!
 * [[Yona 배포 라이선스|Yona 배포 라이선스]]
 * [[Yona 설치 환경|Yona 설치 환경]] - HW/SW 요구사양
 * [Yona 버전별 릴리즈 정보](https://github.com/yona-projects/yona/tags)
+* [[Yona 개발 원칙과 철학]]
 
 ### Yona 설치 및 업그레이드 
 * Yona 설치하기
@@ -44,6 +45,10 @@ Welcome to the yona wiki!
   * [[첨부파일 최대 용량 수정하기|첨부파일 최대 용량 수정하기]]
   * [[소셜 로그인 설정하기|소셜 로그인 설정하기]]
 
+* 웹서버 설정
+  * [[Windows 에서 9000 포트 없애고 서브도메인으로 접속하기 (IIS Reverse proxy 사용)]]
+  * [repo.yona.io 서버 구성 사례](https://repo.yona.io/yona-projects/yona-help/post/5)
+
 ### Yona 관리 방법
 * [Yona 데이터 백업](https://github.com/yona-projects/yona/blob/master/docs/ko/yona-backup-restore.md)
 * MariaDB 관리하기 
@@ -58,7 +63,3 @@ Welcome to the yona wiki!
 * [[Maria DB 내용을 잃어버린 상태에서의 복구 방법]]
 * [[게스트계정(Guest Account) 처리와 게스트 계정의 권한]]
 
-### 기타
-
-* [repo.yona.io 서버 구성 사례](https://repo.yona.io/yona-projects/yona-help/post/5)
-* [[Yona 개발 원칙과 철학]]
