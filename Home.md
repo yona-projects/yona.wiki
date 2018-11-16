@@ -63,3 +63,7 @@ Welcome to the yona wiki!
 * [[Maria DB 내용을 잃어버린 상태에서의 복구 방법]]
 * [[게스트계정(Guest Account) 처리와 게스트 계정의 권한]]
 
+### 이전(Migration)
+
+* [레드마인(Redmine) to Yona](https://github.com/hurcy/redmine-to-yona)
+* [Yona에서 Github으로 이사가는 방법 - Yona to Github](https://repo.yona.io/yona-projects/yona-help/post/4)
