@@ -62,6 +62,7 @@ Welcome to the yona wiki!
 * [[관리자 암호를 잊어버렸을 때]]
 * [[Maria DB 내용을 잃어버린 상태에서의 복구 방법]]
 * [[게스트계정(Guest Account) 처리와 게스트 계정의 권한]]
+* [Yona 이슈/코드 주고받기 등에 대해 Slack 연동하기](https://repo.yona.io/yona-projects/yona-help/post/6)
 
 ### 이전(Migration)
 
