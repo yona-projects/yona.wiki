@@ -69,3 +69,7 @@ Welcome to the yona wiki!
 * [레드마인(Redmine) to Yona](https://github.com/hurcy/redmine-to-yona)
 * [Yona에서 Github으로 이사가는 방법 - Yona to Github](https://repo.yona.io/yona-projects/yona-help/post/4)
 * [Yona에서 다른 Yona로 특정 프로젝트만 옮기기](https://github.com/yona-projects/yona-export)
+
+### 기타
+* [Yona C# Issue Helper](https://github.com/lotiony/YonaHelper)
+* [Yona Installer](https://github.com/yona-projects/yona-install)
