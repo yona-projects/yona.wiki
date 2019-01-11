@@ -56,6 +56,8 @@ use yona
 (mac os 유저의 경우에는 db 실행유저의 ~/.my.cnf에 아래 내용을 추가해 주세요)
 샘플참고: https://github.com/yona-projects/yona/blob/next/support-script/mariadb/my.cnf
 
+For MariaDB <= 10.2
+
 ```
 [client]
 default-character-set=utf8mb4
@@ -64,14 +66,38 @@ default-character-set=utf8mb4
 default-character-set=utf8mb4
 
 [mysqld]
-collation-server=utf8mb4_unicode_ci
-init-connect='SET NAMES utf8mb4'
-character-set-server=utf8mb4
-lower_case_table_names=1
-innodb_file_format=barracuda
+innodb-file-format=barracuda
 innodb_file_format_max=barracuda
-innodb_large_prefix=on
+innodb-large-prefix=1
+init-connect='SET NAMES utf8mb4'
+lower_case_table_names=1
+character-set-server=utf8mb4
+collation-server=utf8mb4_unicode_ci
 ```
+
+
+For MariaDB >= 10.3
+
+```
+# [client]
+# default-character-set=utf8mb4
+
+[mysql]
+default-character-set=utf8mb4
+
+[mysqld]
+# innodb-file-format=barracuda
+# innodb_file_format_max=barracuda
+# innodb-large-prefix=1
+init-connect='SET NAMES utf8mb4'
+lower_case_table_names=1
+character-set-server=utf8mb4
+collation-server=utf8mb4_unicode_ci
+
+# skip client char-set
+skip-character-set-client-handshake
+```
+
 
 메모리를 조금 더 쓰고 성능을 높이고자 한다면 [mysqld] 항목 하단에 쿼리 캐시 옵션도 추가로 설정해주세요.
 
