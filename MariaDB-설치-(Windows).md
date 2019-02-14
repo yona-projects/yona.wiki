@@ -61,13 +61,13 @@ query_cache_size 사이지는 1M ~ 10M 사이정도로 시작하는걸 권장합
   ```
    create user 'yona' IDENTIFIED BY 'yonadan';
   ```
-   > `참고`: Windows의 경우 user를 'yona'@'loaclhost' 로 생성하면 원격에서는 DB 접속이 되지 않음
+   > `참고`: user를 'yona'@'loaclhost' 로 생성하면 원격에서는 DB 접속이 되지 않음
    >   - Yona 서버에서 DB에 접근 시 [ID]@[컴퓨터명] 으로 로그인을 시도함 (예: yona@YONA-SERVER)
    >   - 도메인 없이 'yona'로 유저를 생성하면 모든 도메인에서 다 접근을 허용하도록 생성됨
-   >   - MariaDB와 Yona를 같은 서버에 설치할 경우의 유저 생성 예)
-  ```
-   create user 'yona'@'localhost' IDENTIFIED BY 'yonadan';
-  ```
+   >   - MariaDB와 Yona를 같은 서버에 설치할 경우 유저 생성 예)
+   > ```
+   >  create user 'yona'@'localhost' IDENTIFIED BY 'yonadan';
+   > ```
 
 * DB 설정 확인
 ```
