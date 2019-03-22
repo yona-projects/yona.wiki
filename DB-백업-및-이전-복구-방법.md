@@ -18,7 +18,7 @@ mysql -uroot -p암호
 ```
 - drop database yona
 ```
-drop databse yona;
+drop database yona;
 ```
 - create database yona
 ```
