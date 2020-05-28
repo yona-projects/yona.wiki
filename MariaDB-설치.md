@@ -27,11 +27,21 @@ create user 'yona'@'localhost' IDENTIFIED BY 'yonadan';
 
 DB 생성 UTF8 확장문자열을 저장할 수 있는 포맷으로 지정해서 생성합니다.
 
+
+### MariaDB 10.2 이하
 ```
 set global innodb_file_format = BARRACUDA;
 set global innodb_file_format_max = BARRACUDA;
 set global innodb_large_prefix = ON;
 
+create database yona
+  DEFAULT CHARACTER SET utf8mb4
+  DEFAULT COLLATE utf8mb4_bin
+;
+```
+
+### MariaDB 10.3 이상
+```
 create database yona
   DEFAULT CHARACTER SET utf8mb4
   DEFAULT COLLATE utf8mb4_bin
@@ -86,9 +96,6 @@ For MariaDB >= 10.3
 default-character-set=utf8mb4
 
 [mysqld]
-# innodb-file-format=barracuda
-# innodb_file_format_max=barracuda
-# innodb-large-prefix=1
 init-connect='SET NAMES utf8mb4'
 lower_case_table_names=1
 character-set-server=utf8mb4
