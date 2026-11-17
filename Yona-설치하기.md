@@ -8,8 +8,8 @@ Yona는 기본적으로 다음 2단계로 설치됩니다.
    * [Yona 설치 - 2.0 이상 설치(공식문서)](yona-2.0-install)
    * [[Yona 설치 - 1.2 이하 버전|Yona 설치]]
 
-Yona는 앞으로 기본DB를 MariaDB를 사용할 예정입니다. 다만 Yona 1.0 기준으로 yona-h2.zip 을 따로 제공합니다.
-[yona-1.0-h2.zip](https://github.com/yona-projects/yona/releases/tag/v1.0.0) MariaDB로 변경이 어렵거나 간편하게 설치해서 사용하실때는 이쪽을 이용해 주세요.
+Yona는 앞으로 기본 DB를 PostgreSQL를 사용할 예정입니다.
+PostgreSQL로 변경이 어렵거나 MariaDB를 사용하고 있다면 MariaDB를 그대로 사용하셔도 되며 DB 구성이 어려운 경우 H2 DB를 사용하시는 것도 가능합니다.
 
 관련해서는 다음 링크를 참고해 주세요
 - [Yona가 MariaDB를 기본 DB로 사용하게 된 이유](https://repo.yona.io/yona-projects/yona/post/4)
