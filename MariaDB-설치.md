@@ -15,13 +15,13 @@ Yona 새 버전은 MariaDB 10.2 이하 버전을 더 이상 지원하지 않습�
 
 DB 설치 후 해야하는 일은 MariaDB에 데이터베이스 유저, 데이터베이스를 생성하고 yona 유저에게 새로 생성한 데이터베이스의 모든 권한을 부여하는 것입니다. Podman 컨테이너를 사용할 경우 다음 명령어로 한 번에 가능합니다.
 
-다음 명령에서 <rootpassword> 부분은 데이터베이스에서 root 사용자의 비밀번호이고, <yonadan> 부분은 yona 계정의 비밀번호입니다. 각각 안전한 비밀번호로 변경해주세요.
+다음 명령에서 {rootpassword} 부분은 데이터베이스에서 root 사용자의 비밀번호이고, {yonadan} 부분은 yona 계정의 비밀번호입니다. 각각 안전한 비밀번호로 변경해주세요.
 
 ```
 podman run -d --name yona-mariadb -p 3306:3306 \
 -v yona-mariadb-data:/var/lib/mysql \
--e MARIADB_ROOT_PASSWORD=<rootpassword> -e MARIADB_DATABASE=yona \
--e MARIADB_USER=yona -e MARIADB_PASSWORD=<yonadan> \
+-e MARIADB_ROOT_PASSWORD={rootpassword} -e MARIADB_DATABASE=yona \
+-e MARIADB_USER=yona -e MARIADB_PASSWORD={yonadan} \
 docker.io/library/mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_bin
 ```
 
