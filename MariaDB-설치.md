@@ -4,56 +4,38 @@
    - 배포본의 저장소 및 설치 스크립트는 다음 선택 페이지의 설명을 참고하여 설치 합니다.
    - [Setting up MariaDB Repositories](https://downloads.mariadb.org/mariadb/repositories/)
   
-2. Mac
-   - podman를 사용해 컨테이너로 DB를 설치하는 권장합니다.
-
-3. Windows
+2. Mac/Windows
    - podman를 사용해 컨테이너로 DB를 설치하는 권장합니다.
 
 ##### DB 설치후 유저 및 Database 생성 
 
-기본 진행 내용은 MariaDB에 root 유저로 접속한 다음 yona 유저를 만들고 DB를 만들고 해당 DB의 모든 권한을 yona 유저에게 주는 작업입니다.
+기본 진행 내용은 MariaDB에 root 유저로 접속한 다음 yona 유저를 만들고 DB를 만들고 해당 DB의 모든 권한을 yona 유저에게 주는 작업입니다. Podman 컨테이너를 사용할 경우 다음 명령어로 한 번에 가능합니다.
 
-MariaDB root 유저로 접속
-```
-mysql -uroot 
-```
-
-yona 유저 생성. password는 IDENTIFIED BY 다음에 지정한 문자가 됩니다. 아래 예)에서는 yonadan
-```
-create user 'yona'@'localhost' IDENTIFIED BY 'yonadan';
-```
-
-DB 생성 UTF8 확장문자열을 저장할 수 있는 포맷으로 지정해서 생성합니다.
-
-
-### MariaDB 10.2 이하
-```
-set global innodb_file_format = BARRACUDA;
-set global innodb_file_format_max = BARRACUDA;
-set global innodb_large_prefix = ON;
-
-create database yona
-  DEFAULT CHARACTER SET utf8mb4
-  DEFAULT COLLATE utf8mb4_bin
-;
-```
-
-### MariaDB 10.3 이상
-```
-create database yona
-  DEFAULT CHARACTER SET utf8mb4
-  DEFAULT COLLATE utf8mb4_bin
-;
-```
-
-yona 유저에게 yona 데이터베이스 권한 부여
+다음 명령에서 <rootpassword> 부분은 데이터베이스에서 root 사용자의 비밀번호이고, <yonadan> 부분은 yona 계정의 비밀번호입니다. 각각 안전한 비밀번호로 변경해주세요.
 
 ```
-GRANT ALL ON yona.* to 'yona'@'localhost';
+podman run -d --name yona-mariadb -p 3306:3306 -v yona-mariadb-data:/var/lib/mysql -e MARIADB_ROOT_PASSWORD=<rootpassword> -e MARIADB_DATABASE=yona -e MARIADB_USER=yona -e MARIADB_PASSWORD=<yonadan> docker.io/library/mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_bin
 ```
 
-`exit`명령어로 쉘로 빠져 나온 다음 yona 유저로 정상 접속되고 yona DB가 사용 가능한지 확인해 봅니다.
+### MariaDB 버전 관련해서
+Yona 새 버전은 MariaDB 10.2 이하 버전을 더 이상 지원하지 않습니다.
+
+## 시스템에 직접 DB를 사용할 경우 yona 유저 생성 및 yona 데이터베이스 권한 부여
+
+podman으로 DB를 사용하는 경우는 이 명령이 필요하지 않고, 시스템에 데이터베이스를 직접 설치해서 실행할 경우는 다음 명령을 실행해야 합니다.
+
+```
+$ mysql -u root
+MariaDB [(none)]> create user 'yona'@'%' IDENTIFIED BY 'yonadan';
+MariaDB [(none)]> create database yona
+    -> DEFAULT CHARACTER SET utf8mb4
+    -> DEFAULT COLLATE utf8mb4_bin
+    -> ;
+MariaDB [(none)]> GRANT ALL ON yona.* TO 'yona'@'%';
+MariaDB [(none)]> GRANT ALL ON yona.* to 'yona'@'localhost';
+```
+
+mariadb 셸에서 `exit` 명령어로 쉘로 빠져 나온 다음 yona 유저로 정상 접속되고 yona DB가 사용 가능한지 확인해 봅니다.
 참고로 -p 다음에 쓴 글자가 위에서 만든 패스워드입니다.
 
 ```
@@ -61,7 +43,8 @@ mysql -u yona -p"yonadan"
 use yona
 ```
 
-/etc/my.cnf 파일을 만들어서 아래 내용을 추가해 주세요. 
+/etc/my.cnf 파일을 만들어서 아래 내용을 추가해 주세요.
+
 (mac os 유저의 경우에는 db 실행유저의 ~/.my.cnf에 아래 내용을 추가해 주세요)
 샘플참고: https://github.com/yona-projects/yona/blob/next/support-script/mariadb/my.cnf
 
