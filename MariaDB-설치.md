@@ -18,8 +18,7 @@ podman run -d --name yona-mariadb -p 3306:3306 \
 -v yona-mariadb-data:/var/lib/mysql \
 -e MARIADB_ROOT_PASSWORD=<rootpassword> -e MARIADB_DATABASE=yona \
 -e MARIADB_USER=yona -e MARIADB_PASSWORD=<yonadan> \
-docker.io/library/mariadb:10.11 --character-set-server=utf8mb4 \
---collation-server=utf8mb4_bin
+docker.io/library/mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_bin
 ```
 
 ### MariaDB 버전 관련해서
