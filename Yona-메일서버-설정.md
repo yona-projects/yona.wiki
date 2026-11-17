@@ -19,7 +19,7 @@ smtp.mock = true
 # optional, size of mail archive for tests, default: 5
 smtp.archive.size = 5
 ```
- 여기서 smtp.user = yourGmailId 에서 자기 gmail ID를 smtp.password = yourGmailPassword 에서 gmail 암호를 넣고, smtp.mock = false로 한 다음 저장하고 재시작하면 적용됩니다. (암호는 특수기호가 쓰이는 경우가 많으니 양쪽으로 따옴표를 붙이는걸 추천합니다. )
+ 여기서 smtp.user = <your-gmail-id> 에 자기 gmail ID를 smtp.password = <your-gmail-password> 에 gmail 암호를 넣고, smtp.mock = false로 한 다음 저장하고 재시작하면 적용됩니다. (암호는 특수기호가 쓰이는 경우가 많으니 양쪽으로 따옴표를 붙이는걸 추천합니다. )
 
  - 발견한 문제!!
   - 구글은 SMTP로 날리는 것을 보안관계상 안전하지 않은 앱이라고 합니다. 관리자로 메일 발신해보면, 구글로 무시무시한 메일이 날아옵니다.
