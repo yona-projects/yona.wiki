@@ -7,7 +7,11 @@
 2. Mac/Windows
    - podman를 사용해 컨테이너로 DB를 설치하는 권장합니다.
 
-##### DB 설치후 유저 및 Database 생성 
+MariaDB 버전 관련해서
+
+Yona 새 버전은 MariaDB 10.2 이하 버전을 더 이상 지원하지 않습니다.
+
+# podman으로 DB 설치
 
 기본 진행 내용은 MariaDB에 root 유저로 접속한 다음 yona 유저를 만들고 DB를 만들고 해당 DB의 모든 권한을 yona 유저에게 주는 작업입니다. Podman 컨테이너를 사용할 경우 다음 명령어로 한 번에 가능합니다.
 
@@ -21,12 +25,9 @@ podman run -d --name yona-mariadb -p 3306:3306 \
 docker.io/library/mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_bin
 ```
 
-### MariaDB 버전 관련해서
-Yona 새 버전은 MariaDB 10.2 이하 버전을 더 이상 지원하지 않습니다.
+# 운영체제에 직접 DB 설치
 
-## 시스템에 직접 DB를 사용할 경우 yona 유저 생성 및 yona 데이터베이스 권한 부여
-
-podman으로 DB를 사용하는 경우는 이 명령이 필요하지 않고, 시스템에 데이터베이스를 직접 설치해서 실행할 경우는 다음 명령을 실행해야 합니다.
+운영체제에 직접 DB를 설치할 경우 yona 유저 생성 및 yona 데이터베이스 권한 부여는 다음 명령을 실행해야 합니다.
 
 ```
 $ mysql -u root
@@ -52,26 +53,6 @@ use yona
 (mac os 유저의 경우에는 db 실행유저의 ~/.my.cnf에 아래 내용을 추가해 주세요)
 샘플참고: https://github.com/yona-projects/yona/blob/next/support-script/mariadb/my.cnf
 
-For MariaDB <= 10.2
-
-```
-[client]
-default-character-set=utf8mb4
-
-[mysql]
-default-character-set=utf8mb4
-
-[mysqld]
-innodb-file-format=barracuda
-innodb_file_format_max=barracuda
-innodb-large-prefix=1
-init-connect='SET NAMES utf8mb4'
-lower_case_table_names=1
-character-set-server=utf8mb4
-collation-server=utf8mb4_unicode_ci
-```
-
-
 For MariaDB >= 10.3
 
 ```
@@ -91,13 +72,14 @@ collation-server=utf8mb4_unicode_ci
 skip-character-set-client-handshake
 ```
 
-
 메모리를 조금 더 쓰고 성능을 높이고자 한다면 [mysqld] 항목 하단에 쿼리 캐시 옵션도 추가로 설정해주세요.
 
 ```
-   query_cache_type = 1
-   query_cache_size = 10M
-   query_cache_min_res_unit = 2k
+[mysqld]
+... 중략
+query_cache_type = 1
+query_cache_size = 10M
+query_cache_min_res_unit = 2k
 ```
 query_cache_size 사이지는 1M ~ 10M 사이정도로 시작하는걸 권장합니다. 테스트 결과 Yona에서는 최대 10M면 캐시가 충분히 좋은 비율로 히트(hit)하는걸 확인했습니다.
 
