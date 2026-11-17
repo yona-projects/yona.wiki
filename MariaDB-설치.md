@@ -14,7 +14,12 @@
 다음 명령에서 <rootpassword> 부분은 데이터베이스에서 root 사용자의 비밀번호이고, <yonadan> 부분은 yona 계정의 비밀번호입니다. 각각 안전한 비밀번호로 변경해주세요.
 
 ```
-podman run -d --name yona-mariadb -p 3306:3306 -v yona-mariadb-data:/var/lib/mysql -e MARIADB_ROOT_PASSWORD=<rootpassword> -e MARIADB_DATABASE=yona -e MARIADB_USER=yona -e MARIADB_PASSWORD=<yonadan> docker.io/library/mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_bin
+podman run -d --name yona-mariadb -p 3306:3306 \
+-v yona-mariadb-data:/var/lib/mysql \
+-e MARIADB_ROOT_PASSWORD=<rootpassword> -e MARIADB_DATABASE=yona \
+-e MARIADB_USER=yona -e MARIADB_PASSWORD=<yonadan> \
+docker.io/library/mariadb:10.11 --character-set-server=utf8mb4 \
+--collation-server=utf8mb4_bin
 ```
 
 ### MariaDB 버전 관련해서
