@@ -1,15 +1,14 @@
-아래 설명은 진행 과정만 참고만 하시고 실제로는 MariaDB 10.2 이상을 설치해 주세요
+아래 설명은 진행 과정만 참고만 하시고 실제로는 MariaDB 10.2 이상(2026.11 기준으로 MariaDB 13)을 설치해 주세요
 
 1. Linux 
    - 배포본의 저장소 및 설치 스크립트는 다음 선택 페이지의 설명을 참고하여 설치 합니다.
    - [Setting up MariaDB Repositories](https://downloads.mariadb.org/mariadb/repositories/)
   
 2. Mac
-   - brew install 을 이용해서 설치를 권장합니다.
-   - https://mariadb.com/blog/installing-mariadb-10010-mac-os-x-homebrew
+   - podman를 사용해 컨테이너로 DB를 설치하는 권장합니다.
 
 3. Windows
-   - https://downloads.mariadb.org/mariadb/10.1.11/#os_group=windows
+   - podman를 사용해 컨테이너로 DB를 설치하는 권장합니다.
 
 ##### DB 설치후 유저 및 Database 생성 
 
