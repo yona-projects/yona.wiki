@@ -3,7 +3,7 @@ Welcome to the yona wiki!
 21세기 협업 개발 플랫폼 Yona에 오신 것을 환영합니다.
 
 ### 참고 사이트
-* Yona 공식 사이트: ~http://yona.io~ (현재 작동하지 않음)
+* Yona 공식 사이트: http://yona.dev
   * Yona 데모서버: ~http://repo.yona.io~ (현재 작동하지 않음)
   * Yona 구경서버: https://yona.beeto.kr (위키 관리자의 개인 서버(1.16). 가입 신청 받지 않아요. 구경만 해주세요.)
   * Yona 다운로드: https://github.com/yona-projects/yona/releases
@@ -31,6 +31,7 @@ Welcome to the yona wiki!
     * [[Yobi에서 Yona로 업그레이드|Yobi에서 Yona로 업그레이드]]
   * [[Yona 1.3으로 업그레이드 하기|Yona 1.3으로 업그레이드 하기]] **(중요!!)**
   * [[Yona 1.9.0 업그레이드 하기(라즈베리파이)|Yona 1.9.0 업그레이드 하기(라즈베리파이)]]
+  * [[Yona 2.0 업그레이드 하기(라즈베리파이)|Yona 2.0 업그레이드 하기]]
   * [[Yona 업그레이드용 쉘 스크립트|Yona 업그레이드용 쉘 스크립트]] - 1.3 버전 이상용/리눅스
 
 ### Yona 설정하기
