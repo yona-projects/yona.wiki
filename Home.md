@@ -44,7 +44,6 @@ Welcome to the yona wiki!
 * application.conf 파일 설정하기 - 수정 후 Yona 재실행 필요(가급적 종료 후 수정)
   * [[Yona 메일서버 설정|Yona 메일서버 설정]]
   * [[첨부파일 최대 용량 수정하기|첨부파일 최대 용량 수정하기]]
-  * [[소셜 로그인 설정하기|소셜 로그인 설정하기]]
 
 * 웹서버 설정
   * [[Windows 에서 9000 포트 없애고 서브도메인으로 접속하기 (IIS Reverse proxy 사용)]]
