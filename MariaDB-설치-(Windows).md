@@ -1,17 +1,17 @@
 Windows 에 MariaDB 설치 방법은 바이너리를 받아 설치하는 방법과 컨테이너를 사용하는 방법이 있습니다.
 바이너리를 사용하는 경우 Linux와 다른 부분이 있어 따로 정리합니다.
 
-#### 1. Windows용 MariaDB 다운로드 
+# 1. Windows용 MariaDB 다운로드 
  * https://mariadb.org/download/?t=mariadb&p=mariadb&r=12.3.3&os=windows&cpu=x86_64&pkg=msi&mirror=blendbyte
 
-#### 2. DB 설치
+# 2. DB 설치
  * 설치 4번째 화면
    + root 패스워드 입력
    + 'Use UTF8 as default server's character set' 체크박스 체크
  * 설치 5번째 화면
    + Install as service : Service Name 에 윈도우 서비스로 등록될 서비스명 입력 (기본 MySQL)
 
-#### 3. DB 설치후 유저 및 Database 생성
+# 3. DB 설치후 유저 및 Database 생성
 
 DB 설치 후 진행할 것은 MariaDB에 yona 유저 생성, DB 생성, yona 유저에게 생성한 DB의 모든 권한을 부여하는 것입니다.
 
