@@ -183,52 +183,24 @@ server {
 
 ## 3. 컨테이너 배포
 
-Docker와 Docker Compose로 Yona와 PostgreSQL을 함께 띄웁니다. 배포 파일은 [yona-install](https://github.com/yona-projects/yona-install) 저장소의 것을 쓰고, 이미지는 릴리스의 jar로 직접 만듭니다.
+Docker와 Docker Compose로 Yona와 PostgreSQL을 함께 띄웁니다. 배포 파일은 [yona-install](https://github.com/yona-projects/yona-install) 저장소에 있고, 이미지는 릴리스의 jar로 직접 만듭니다.
 
 ### 3-1. 이미지 만들기
 
-빈 폴더에 jar를 받습니다.
-
 ```bash
-mkdir yona-image && cd yona-image
-curl -fLO https://github.com/yona-projects/yona/releases/download/v2.0.0-rc2/yona-2.0.0-rc2.jar
+git clone https://github.com/yona-projects/yona-install.git
+cd yona-install
+curl -fL -o yona.jar https://github.com/yona-projects/yona/releases/download/v2.0.0-rc2/yona-2.0.0-rc2.jar
+docker build -f deploy/docker/Dockerfile -t yona:2.0.0-rc2 .
 ```
-
-같은 폴더에 `Dockerfile`을 만듭니다.
-
-```dockerfile
-FROM eclipse-temurin:25-jre
-RUN apt-get update \
- && apt-get install -y --no-install-recommends curl \
- && rm -rf /var/lib/apt/lists/* \
- && groupadd --gid 10001 yona \
- && useradd --uid 10001 --gid yona --home-dir /data --no-create-home --shell /usr/sbin/nologin yona \
- && mkdir -p /data /app \
- && chown yona:yona /data
-COPY yona-2.0.0-rc2.jar /app/yona.jar
-ENV YONA_DATA_DIR=/data JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
-USER 10001:10001
-WORKDIR /data
-VOLUME ["/data"]
-EXPOSE 8080 2222
-ENTRYPOINT ["java", "-jar", "/app/yona.jar"]
-```
-
-```bash
-docker build -t yona:2.0.0-rc2 .
-cd ..
-```
-
-yona-install 저장소에도 `Dockerfile`이 있지만 Java 21을 쓰므로 rc2에는 맞지 않습니다. `curl`은 compose의 상태 검사에 필요합니다.
 
 ### 3-2. 설정
 
 ```bash
-git clone https://github.com/yona-projects/yona-install.git
-cd yona-install/deploy/compose
+cd deploy/compose
 ```
 
-이 폴더에 `.env`를 만듭니다.
+이 폴더에 `.env`를 만듭니다. MariaDB와 H2를 쓰는 예는 `env/` 폴더에 있습니다.
 
 ```bash
 COMPOSE_PROFILES=postgres
@@ -246,13 +218,15 @@ TZ=Asia/Seoul
 
 HTTPS 프록시 없이 쓸 때는 `YONA_SCHEME=http`, `YONA_FORWARD_HEADERS=none`으로 바꿉니다.
 
-데이터베이스 비밀번호 파일을 만듭니다. Yona 컨테이너는 UID 10001로 실행되므로 **파일의 소유자를 10001로 바꿔야** 읽을 수 있습니다.
+데이터베이스 비밀번호 파일을 만듭니다.
 
 ```bash
 openssl rand -hex 24 > secrets/db_password
-sudo chown 10001:10001 secrets/db_password
-sudo chmod 400 secrets/db_password
+chmod 700 secrets
+chmod 444 secrets/db_password
 ```
+
+컨테이너 안의 전용 계정이 읽어야 하므로 파일은 444로 두고, 서버의 다른 사용자는 폴더 권한 700으로 막습니다.
 
 ### 3-3. 시작과 관리자 설정
 
@@ -287,14 +261,11 @@ docker push registry.example.com/yona:2.0.0-rc2
 
 ```bash
 kubectl create namespace yona
-kubectl -n yona patch serviceaccount default -p '{"automountServiceAccountToken":false}'
 
 printf '%s' 'change-this-db-password' > db-password.txt
 kubectl -n yona create secret generic yona-db --from-file=password=db-password.txt
 rm db-password.txt
 ```
-
-두 번째 명령을 빠뜨리면 안 됩니다. 쿠버네티스가 넣는 서비스 계정 토큰과 차트의 비밀번호 파일이 같은 경로를 써서 파드가 시작하지 못하기 때문입니다. Yona는 이 토큰을 쓰지 않습니다.
 
 ### 4-3. 값 파일
 
@@ -338,18 +309,17 @@ persistence:
 
 ### 4-4. 설치와 관리자 설정
 
-```bash
-git clone https://github.com/yona-projects/yona-install.git
-helm install git ./yona-install/deploy/helm/yona -n yona -f values-yona.yaml
-kubectl -n yona rollout status statefulset/git-yona
-```
+3-1절에서 받은 `yona-install` 폴더의 바깥에서 실행합니다.
 
-> **주의:** 배포 이름(위 예의 `git`)을 `yona`로 하지 마십시오. 쿠버네티스가 만드는 환경 변수 `YONA_PORT`가 Yona의 포트 설정과 겹쳐 서버가 시작하지 못합니다.
+```bash
+helm install yona ./yona-install/deploy/helm/yona -n yona -f values-yona.yaml
+kubectl -n yona rollout status statefulset/yona
+```
 
 접속해 [2-7절](#2-7-관리자-계정-만들기)처럼 관리자를 정한 뒤 다시 시작합니다.
 
 ```bash
-kubectl -n yona rollout restart statefulset/git-yona
+kubectl -n yona rollout restart statefulset/yona
 ```
 
 - 복제본은 1개로 고정되어 있으며, 늘리면 안 됩니다. 업데이트할 때는 잠깐 접속이 끊깁니다.
@@ -412,9 +382,8 @@ sudo systemctl start yona
 | 관리자를 정했는데 다시 시작하라는 화면만 나옴 | 서버를 아직 다시 시작하지 않았습니다 |
 | 메일의 링크가 `localhost:9000`으로 나옴 | `yona.hostname`을 정하지 않았습니다 |
 | `Password authentication is not supported` | Git에 웹 비밀번호를 넣었습니다. 개인 액세스 토큰을 씁니다 |
-| 컨테이너가 `AccessDeniedException`으로 다시 시작을 반복함 | `secrets/db_password`의 소유자가 10001이 아닙니다(3-2절) |
-| 파드가 `read-only file system` 오류로 시작하지 못함 | 서비스 계정 토큰 설정을 빠뜨렸습니다(4-2절) |
-| 파드 로그에 `For input string: "tcp://..."` | 배포 이름이 `yona`입니다. 다른 이름으로 설치합니다(4-4절) |
+| 컨테이너가 `AccessDeniedException`으로 다시 시작을 반복함 | 컨테이너가 `secrets/db_password`를 읽지 못합니다. 파일 권한을 444로 둡니다(3-2절) |
+| 파드가 `read-only file system` 오류로 시작하지 못하거나 로그에 `For input string: "tcp://..."`가 나옴 | 차트 0.1.0의 결함입니다. yona-install 저장소를 다시 받아 0.1.1 이상을 씁니다 |
 
 ## 9. 설치한 다음
 
