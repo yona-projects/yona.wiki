@@ -22,8 +22,8 @@
 
 | 도구 | 쓰는 곳 | 할 수 있는 일 | 매뉴얼 | 내려받기 |
 |---|---|---|---|---|
-| **yona-cli** | 터미널, 스크립트, CI | 프로젝트, 이슈, 풀 리퀘스트, 위키 다루기 | [[yona-cli 설치부터 사용까지|yona-cli 설치부터 사용까지]] | [GitHub 릴리스](https://github.com/yona-projects/yona-cli/releases) |
-| **yonaco** | VS Code | 이슈 보기와 만들기, 댓글, 커밋 메시지의 이슈 번호 자동 완성 | [[Yona VS Code 확장(yonaco) 사용하기|Yona VS Code 확장(yonaco) 사용하기]] | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=yonaprojects.yona-issue-tracker) |
+| **yona-cli** | 터미널, 스크립트, CI | 프로젝트, 이슈, 풀 리퀘스트, 위키 다루기 | [yona-cli 설치부터 사용까지](https://github.com/yona-projects/yona/wiki/yona-cli-%EC%84%A4%EC%B9%98%EB%B6%80%ED%84%B0-%EC%82%AC%EC%9A%A9%EA%B9%8C%EC%A7%80) | [GitHub 릴리스](https://github.com/yona-projects/yona-cli/releases) |
+| **yonaco** | VS Code | 이슈 보기와 만들기, 댓글, 커밋 메시지의 이슈 번호 자동 완성 | [Yona VS Code 확장(yonaco) 사용하기](https://github.com/yona-projects/yona/wiki/Yona-VS-Code-%ED%99%95%EC%9E%A5%28yonaco%29-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0) | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=yonaprojects.yona-issue-tracker) |
 
 ### yona-cli
 
