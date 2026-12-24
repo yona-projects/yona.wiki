@@ -5,7 +5,7 @@ Yona는 기본적으로 다음 2단계로 설치됩니다.
    * [[Windows|MariaDB 설치 (Windows)]]
 2. Yona 설치
    * [Yona 설치 - 1.3 이상 2.0 이하 설치(공식문서)](https://github.com/yona-projects/yona/blob/master/docs/ko/install-yona-server.md)
-   * [Yona 설치 - 2.0 이상 설치(공식문서)](yona-2.0-install)
+   * [[Yona 설치 - 2.0 이상 설치(공식문서)|Yona V2 설치 방법]]
    * [[Yona 설치 - 1.2 이하 버전|Yona 설치]]
 
 Yona는 앞으로 기본 DB를 PostgreSQL를 사용할 예정입니다.
