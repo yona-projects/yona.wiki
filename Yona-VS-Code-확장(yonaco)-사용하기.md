@@ -1,7 +1,8 @@
 # Yona VS Code 확장(yonaco) 사용하기
 
-**Yona Issue Tracker**(`yonaco`)는 Yona 이슈 트래커를 VS Code 안에서 쓰게 해 주는 확장입니다. 편집기를 떠나지 않고 이슈를 보고, 만들고, 댓글을 달고, 닫을 수 있으며, 커밋 메시지에서 `#12` 같은 이슈 번호를 자동 완성합니다. 이 문서는 설치부터 일상적인 사용, 문제 해결까지 순서대로 설명합니다.
+**Yona Issue Tracker for VS Code**(저장소 이름 `yonaco`)는 Yona 이슈 트래커를 VS Code 안에서 쓰게 해 주는 확장입니다. 편집기를 떠나지 않고 이슈를 보고, 만들고, 댓글을 달고, 닫을 수 있으며, 커밋 메시지에서 `#12` 같은 이슈 번호를 자동 완성합니다. 이 문서는 설치부터 일상적인 사용, 문제 해결까지 순서대로 설명합니다.
 
+- Marketplace: https://marketplace.visualstudio.com/items?itemName=yonaprojects.yona-issue-tracker
 - 소스와 릴리스: https://github.com/yona-projects/yonaco
 - 필요한 것: **VS Code 1.90 이상**, **Yona v2 서버**, Yona의 **개인 액세스 토큰**
 - 이 확장은 Yona v2의 외부 API(`/-_-api/v1`)만 씁니다. 옛 Yona 1.x의 `/api/v1`과 "레거시 전권 토큰"은 쓰지 않습니다.
@@ -10,16 +11,38 @@
 
 ## 1. 설치
 
-### 1-1. `.vsix` 파일로 설치
+### 1-1. 확장 보기에서 검색해 설치
 
-[GitHub 릴리스](https://github.com/yona-projects/yonaco/releases)에서 `yonaco-<버전>.vsix`를 받아 설치합니다.
+1. VS Code의 확장 보기(`Ctrl+Shift+X`)를 엽니다.
+2. `yonaprojects.yona-issue-tracker`를 검색합니다.
+3. 게시자가 **Yona Projects**인 **Yona Issue Tracker for VS Code**를 설치합니다.
+
+터미널에서는 다음과 같이 설치합니다.
+
+```bash
+code --install-extension yonaprojects.yona-issue-tracker
+```
+
+### 1-2. `.vsix` 파일로 설치
+
+인터넷에 연결되지 않은 환경에서는 파일로 설치합니다. [GitHub 릴리스](https://github.com/yona-projects/yonaco/releases)에서 `yona-issue-tracker-<버전>.vsix`를 받아 옮긴 뒤 설치합니다.
 
 - VS Code에서: 확장 보기 오른쪽 위 `…` 메뉴 → **VSIX에서 설치...**
 - 터미널에서:
 
 ```bash
-code --install-extension yonaco-0.2.0.vsix
+code --install-extension yona-issue-tracker-0.2.0.vsix
 ```
+
+### 1-3. 이전 `yonaco-0.2.0.vsix`를 설치한 경우
+
+확장 ID가 `yonaprojects.yonaco`에서 `yonaprojects.yona-issue-tracker`로 바뀌어 VS Code가 서로 다른 확장으로 다룹니다. 이전 확장을 먼저 제거하고 새로 설치하십시오. 토큰은 확장별로 저장되므로 **Yona: 로그인 (토큰)**으로 다시 등록합니다. 서버 주소 같은 `yona.*` 설정은 이름이 그대로여서 계속 쓰입니다.
+
+```bash
+code --uninstall-extension yonaprojects.yonaco
+```
+
+### 1-4. 설치 확인
 
 설치하면 왼쪽 활동 표시줄에 **Yona** 아이콘이 생깁니다.
 
