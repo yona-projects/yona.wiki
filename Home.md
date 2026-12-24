@@ -38,6 +38,10 @@ Welcome to the yona wiki!
 ### Yona 명령줄 도구
 * [[yona-cli 설치부터 사용까지|yona-cli 설치부터 사용까지]] - 터미널에서 프로젝트, 이슈, 풀 리퀘스트, 위키 다루기
 
+### Yona AI 연동과 운영 관측
+* [[Yona MCP 서버 사용하기|Yona MCP 서버 사용하기]] - Claude Code, Codex 같은 AI 에이전트 연결(사용자, 관리자)
+* [[Yona 관측성 사용하기|Yona 관측성 사용하기]] - 지표, 추적, 로그를 OpenTelemetry로 내보내고 Grafana로 보기(운영자, 사용자)
+
 ### Yona 설정하기
 * Yona 환경변수 설정하기 - Yona 사용자 데이터 위치 지정
   * [[YONA_DATA 설정 (v1.3 이후 버전)|YONA_DATA 설정 (v1.3 이후 버전)]]
