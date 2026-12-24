@@ -37,6 +37,7 @@ Welcome to the yona wiki!
 
 ### Yona 명령줄 도구
 * [[yona-cli 설치부터 사용까지|yona-cli 설치부터 사용까지]] - 터미널에서 프로젝트, 이슈, 풀 리퀘스트, 위키 다루기
+* [[Yona VS Code 확장(yonaco) 사용하기|Yona VS Code 확장(yonaco) 사용하기]] - VS Code에서 이슈 보기, 만들기, 댓글, 커밋 메시지 자동 완성
 
 ### Yona AI 연동과 운영 관측
 * [[Yona MCP 서버 사용하기|Yona MCP 서버 사용하기]] - Claude Code, Codex 같은 AI 에이전트 연결(사용자, 관리자)
