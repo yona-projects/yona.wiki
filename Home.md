@@ -20,6 +20,7 @@ Welcome to the yona wiki!
 
 ### Yona 설치 및 업그레이드 
 * Yona 설치하기
+  * [[Yona 2.0 설치하기|Yona 2.0 설치하기]] - 시스템 설치(기본), 컨테이너, Helm / PostgreSQL 권장
   * [[Yona 설치하기|Yona 설치하기]]
   * [소스코드를 직접 내려 받아서 실행하기](https://repo.yona.io/yona-projects/yona/post/5)
   * [[라즈베리 파이에 Yona 설치하기|라즈베리 파이에 Yona 설치하기]] - 리눅스 환경에서의 설치
