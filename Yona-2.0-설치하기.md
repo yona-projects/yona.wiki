@@ -19,7 +19,23 @@
 
 ## 2. 시스템 설치 (기본)
 
-Ubuntu 24.04와 PostgreSQL을 기준으로 설명합니다. 다른 배포판에서는 패키지 설치 명령만 다릅니다.
+### 2-0. 한 줄로 설치하기
+
+아래 명령을 실행하고 질문에 답하면 Java, PostgreSQL, Yona 서비스를 한 번에 설치합니다. `sudo`를 쓸 수 있는 일반 사용자로 실행합니다.
+
+```bash
+curl -fsSL https://github.com/yona-projects/yona/releases/latest/download/bootstrap.sh | bash
+```
+
+- 대부분의 질문은 Enter를 눌러 기본값을 쓰면 됩니다. 데이터베이스 비밀번호는 직접 정합니다.
+- 설치가 끝나면 [2-7절](#2-7-관리자-계정-만들기)에서 관리자 계정을 만듭니다. HTTPS로 운영하려면 [2-6절](#2-6-https-프록시-연결)의 프록시도 연결합니다.
+- 설치에 실패하면 이번에 만든 파일과 설정을 되돌립니다. 이미 설치된 패키지(Java, PostgreSQL)는 남습니다.
+- 파일은 `/opt/yona`(설정은 `/opt/yona/conf`)와 `/var/lib/yona`에 놓입니다. 자세한 내용은 `/opt/yona/INSTALL-REPORT.md`에 적힙니다.
+- 스크립트를 먼저 읽어 보거나 옵션을 쓰려면 [yona-install](https://github.com/yona-projects/yona-install) 저장소를 보십시오. Windows용 설치 프로그램도 그곳에 있습니다.
+
+설치 과정을 직접 제어하려면 2-1절부터 차례대로 진행합니다. 두 방법을 섞어 쓰지는 마십시오.
+
+아래 절차는 Ubuntu 24.04와 PostgreSQL을 기준으로 설명합니다. 다른 배포판에서는 패키지 설치 명령만 다릅니다.
 
 ### 2-1. Java와 PostgreSQL 설치
 
