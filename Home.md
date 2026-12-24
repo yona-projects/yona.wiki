@@ -35,6 +35,9 @@ Welcome to the yona wiki!
   * [[Yona v1.6에서 2.0.0-rc2로 이전하기|Yona v1.6에서 2.0.0-rc2로 이전하기]] - MariaDB, H2, 내보내기 파일
   * [[Yona 업그레이드용 쉘 스크립트|Yona 업그레이드용 쉘 스크립트]] - 1.3 버전 이상용/리눅스
 
+### Yona 명령줄 도구
+* [[yona-cli 설치부터 사용까지|yona-cli 설치부터 사용까지]] - 터미널에서 프로젝트, 이슈, 풀 리퀘스트, 위키 다루기
+
 ### Yona 설정하기
 * Yona 환경변수 설정하기 - Yona 사용자 데이터 위치 지정
   * [[YONA_DATA 설정 (v1.3 이후 버전)|YONA_DATA 설정 (v1.3 이후 버전)]]
