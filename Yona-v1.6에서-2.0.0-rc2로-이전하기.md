@@ -100,6 +100,8 @@ tools/migrate-git-refs.sh /var/yona
 
 **순서**: 설정 변환과 데이터 이관을 스크립트 한 번으로 합니다. v2를 한 번도 시작하지 않은 v1.6 DB에서도 됩니다.
 
+**주의**: v1.6의 배포본은 DB별로 두 종류입니다. 길 A로 올릴 v1.6이 MariaDB나 MySQL에서 동작 중이었다면 `yona-v1.16.0-bin.zip`(MariaDB판)이 만든 스키마를 가진 DB입니다. `yona-h2-v1.16.0-bin.zip`(H2판)에 든 DB 변경 스크립트는 H2 문법이어서 MariaDB에서는 실행되지 않으므로, H2판으로 MariaDB를 새로 만들어 연습할 수 없습니다. 연습용 v1.6을 MariaDB로 띄울 때는 MariaDB판을 쓰십시오.
+
 ### 5-1. 설정만 먼저 변환해 확인하기
 
 ```bash
@@ -248,6 +250,7 @@ java -jar yona-2.0.0-rc2.jar \
 ## 12. 이 절차가 보증하지 않는 것
 
 - 검증은 공식 v1.6 1.16.0 설치의 H2 파일, v1.6 스키마로 만든 MariaDB 10.11의 합성 데이터, v1.6 내보내기 파일로 했습니다. **수만 건의 실제 운영 데이터에서의 소요 시간과 이상 값(깨진 날짜, 고아 행)은 확인하지 못했습니다.** 그래서 연습을 권합니다.
+- 스크립트로 v2를 호출할 때는 CSRF 보호가 켜져 있습니다. 쓰기 요청은 먼저 화면을 한 번 가져와 받은 `XSRF-TOKEN` 쿠키 값을 `X-XSRF-TOKEN` 헤더로 보내야 합니다.
 - 1.16.0보다 옛 v1.6 버전은 먼저 1.16.0으로 올려 v1.6의 DB 변경(evolutions)을 마친 뒤 이관하는 것을 권장합니다.
 - 큰 첨부(CLOB) 본문이 `yona.lobs.db` 폴더에 있는 H2 설치와 시간대가 다른 서버에서의 시각은 따로 시험하지 못했습니다.
 - 이 페이지는 서버를 옮기는 절차입니다. 2.0에서 새로 생긴 기능(Mercurial, 2단계 인증, OAuth 인가 서버, SSO, 감사 기록 등)은 [릴리스 노트](https://github.com/yona-projects/yona/releases/tag/v2.0.0-rc2)와 [Yona v2 위키](https://github.com/yona-projects/yona/blob/next/yona-v2-wiki/index.md)를 보십시오.
