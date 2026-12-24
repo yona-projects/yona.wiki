@@ -45,11 +45,11 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://alloy:4318 java -jar yona-2.0.0-rc2.jar
 - readiness는 DB 연결, 데이터 디렉터리가 있고 쓸 수 있으며 여유 용량이 기준 이상인지만 봅니다. 메일이나 LDAP이 죽었다고 서버를 트래픽에서 빼지 않습니다.
 - `health` 밖의 엔드포인트(`env`, `metrics`, `beans`, `prometheus` 등)는 **노출하지 않으며** 호출하면 `403`입니다. 기본 경로 `/actuator` 대신 `/-_-actuator`를 쓰는 이유는 v1.6의 `/{사용자}` 주소와 겹치기 때문입니다.
 
-쿠버네티스 예:
+쿠버네티스 예(서버 포트가 8080일 때. 상태 확인은 별도 관리 포트 없이 서버 포트에서 열립니다):
 
 ```yaml
-livenessProbe:  { httpGet: { path: /-_-actuator/health/liveness,  port: 9000 } }
-readinessProbe: { httpGet: { path: /-_-actuator/health/readiness, port: 9000 } }
+livenessProbe:  { httpGet: { path: /-_-actuator/health/liveness,  port: 8080 } }
+readinessProbe: { httpGet: { path: /-_-actuator/health/readiness, port: 8080 } }
 ```
 
 ### 1-3. 개발용 Grafana 스택으로 바로 보기
