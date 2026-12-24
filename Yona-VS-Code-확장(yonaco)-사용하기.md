@@ -200,7 +200,7 @@ https://yona.example.com
 
 - 사이드바에는 **열린 이슈만** 나옵니다. 닫힌 이슈는 웹이나 [[yona-cli 설치부터 사용까지|yona-cli 설치부터 사용까지]]의 `yona issue list --state all`로 봅니다.
 - 이 확장은 이슈를 다룹니다. 풀 리퀘스트, 위키, 마일스톤 관리는 웹이나 CLI에서 합니다.
-- **자체 서명 인증서를 쓰는 https 서버에는 연결할 수 없습니다.** VS Code 1.151에서 확인했습니다. 연결 테스트가 `연결 실패: TypeError: fetch failed`로 끝나고, 환경 변수 `NODE_EXTRA_CA_CERTS`에 인증서를 지정해도, VS Code 설정 `http.proxyStrictSSL`을 `false`로 해도 달라지지 않았습니다(같은 인증서를 일반 Node에서 `NODE_EXTRA_CA_CERTS`로 지정하면 연결됩니다. VS Code가 확장의 네트워크 요청을 따로 처리하기 때문으로 보입니다). 공인 인증서를 쓰거나 인증서 검증이 필요 없는 내부망에서는 `http://` 주소를 등록하십시오.
+- **자체 서명 인증서를 쓰는 https 서버에는 연결할 수 없습니다.** VS Code 1.151에서 확인했습니다. 연결 테스트가 `연결 실패: TypeError: fetch failed`로 끝나고, 환경 변수 `NODE_EXTRA_CA_CERTS`에 인증서를 지정해도, VS Code 설정 `http.proxyStrictSSL`을 `false`로 해도 달라지지 않았습니다(같은 인증서를 일반 Node에서 `NODE_EXTRA_CA_CERTS`로 지정하면 연결됩니다. VS Code가 확장의 네트워크 요청을 따로 처리하기 때문으로 보입니다). 서버에 공인 인증서를 설치하는 것이 가장 안전합니다. 신뢰할 수 있는 내부망에 한해 `http://` 주소를 등록할 수도 있지만, 이때 토큰이 암호화되지 않은 채 전송되므로 권장하지 않습니다.
 - 토큰은 대화창에 붙여 넣거나 저장소에 커밋하지 마십시오. 노출되었다면 Yona의 개인 액세스 토큰 화면에서 지우고 새로 만듭니다.
 
 ---
