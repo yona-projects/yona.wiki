@@ -6,7 +6,7 @@
 |---|---|---|
 | **시스템 설치(기본)** | 리눅스 서버 한 대에서 서비스로 운영합니다 | [2절](#2-시스템-설치-기본) |
 | 컨테이너 배포 | Docker로 Yona와 데이터베이스를 함께 띄웁니다 | [3절](#3-컨테이너-배포) |
-| Helm 배포 | 이미 운영하는 쿠버네티스 클러스터에 올립니다 | [4절](#4-helm-배포) |
+| Helm 배포 | 이미 운영하는 쿠버네티스 클러스터에 Yona와 데이터베이스를 함께 올립니다 | [4절](#4-helm-배포) |
 
 특별한 이유가 없다면 시스템 설치를 권합니다. 어느 방법이든 다음은 같습니다.
 
@@ -229,15 +229,13 @@ docker load -i yona-image.tar
 cd deploy/compose
 ```
 
-이 폴더에 `.env`를 만듭니다. MariaDB와 H2를 쓰는 예는 `env/` 폴더에 있습니다.
+이 폴더에 `.env`를 만듭니다. PostgreSQL은 따로 지정하지 않아도 함께 시작합니다.
 
 ```bash
-COMPOSE_PROFILES=postgres
 YONA_IMAGE=ghcr.io/yona-projects/yona
 YONA_VERSION=2.0.0-rc2
 YONA_DB_NAME=yona
 YONA_DB_USER=yona
-YONA_DB_URL=jdbc:postgresql://postgres:5432/yona
 YONA_HTTP_PORT=8080
 YONA_HOSTNAME=yona.example.com
 YONA_SCHEME=https
@@ -246,6 +244,22 @@ TZ=Asia/Seoul
 ```
 
 HTTPS 프록시 없이 쓸 때는 `YONA_SCHEME=http`, `YONA_FORWARD_HEADERS=none`으로 바꿉니다.
+
+**이미 운영하는 PostgreSQL을 쓴다면** `.env`에 접속 주소를 적습니다.
+
+```bash
+YONA_DB_URL=jdbc:postgresql://db.example.com:5432/yona
+```
+
+그리고 `docker-compose.yml`에서 `postgres` 서비스 블록과, `yona`의 `depends_on`에 있는 아래 세 줄을 지웁니다.
+
+```yaml
+      postgres:
+        condition: service_healthy
+        required: false
+```
+
+파일을 고치지 않으려면 지우는 대신 `.env`에 `YONA_POSTGRES_REPLICAS=0`을 적어도 됩니다. MariaDB와 H2를 쓰는 예는 `env/` 폴더에 있습니다.
 
 데이터베이스 비밀번호 파일을 만듭니다.
 
@@ -275,7 +289,7 @@ docker compose restart yona
 
 ## 4. Helm 배포
 
-Helm 차트도 같은 폴더에 있습니다. 차트는 Yona만 띄우므로 **PostgreSQL은 미리 준비**해야 합니다. 데이터베이스는 [2-2절](#2-2-데이터베이스-만들기)처럼 만듭니다.
+Helm 차트도 같은 폴더에 있습니다. 기본으로 **Yona와 PostgreSQL을 함께** 설치합니다. 이미 운영하는 데이터베이스를 쓸 수도 있습니다([4-5절](#4-5-이미-운영하는-데이터베이스-쓰기)).
 
 ### 4-1. 배포 파일과 이미지
 
@@ -289,13 +303,21 @@ docker tag ghcr.io/yona-projects/yona:2.0.0-rc2 registry.example.com/yona:2.0.0-
 docker push registry.example.com/yona:2.0.0-rc2
 ```
 
+PostgreSQL 이미지(`postgres:16`)도 같은 방법으로 복사하고, 값 파일의 `postgresql.image.repository`를 그 주소로 바꿉니다.
+
 ### 4-2. 네임스페이스와 비밀번호
 
 ```bash
 kubectl create namespace yona
+```
 
-printf '%s' 'change-this-db-password' > db-password.txt
-kubectl -n yona create secret generic yona-db --from-file=password=db-password.txt
+PostgreSQL 비밀번호는 설치할 때 무작위로 만들어 `yona-db` Secret에 저장하므로 따로 정하지 않아도 됩니다.
+
+**Argo CD처럼 `helm template`으로 배포하는 도구를 쓴다면** 배포할 때마다 비밀번호가 새로 만들어져 접속이 끊깁니다. 이때는 Secret을 직접 만들고, 값 파일에 `database.existingSecret: yona-db-password`를 적습니다.
+
+```bash
+openssl rand -hex 24 | tr -d '\n' > db-password.txt
+kubectl -n yona create secret generic yona-db-password --from-file=password=db-password.txt
 rm db-password.txt
 ```
 
@@ -308,11 +330,9 @@ image:
   repository: ghcr.io/yona-projects/yona
   tag: "2.0.0-rc2"
 
-database:
-  type: postgresql
-  url: jdbc:postgresql://db.example.com:5432/yona
-  username: yona
-  existingSecret: yona-db
+postgresql:
+  persistence:
+    size: 20Gi
 
 yona:
   hostname: yona.example.com
@@ -337,7 +357,7 @@ persistence:
   size: 50Gi
 ```
 
-`ingress`의 클래스와 주석은 클러스터에서 쓰는 인그레스 컨트롤러에 맞춥니다. `yona-tls`는 인증서가 든 Secret의 이름입니다. 내부 레지스트리를 쓴다면 `image.repository`를 그 주소로 바꾸고, 로그인이 필요하면 `imagePullSecrets`도 지정합니다.
+`persistence`는 저장소와 첨부를 두는 볼륨이고, `postgresql.persistence`는 데이터베이스 볼륨입니다. `ingress`의 클래스와 주석은 클러스터에서 쓰는 인그레스 컨트롤러에 맞춥니다. `yona-tls`는 인증서가 든 Secret의 이름입니다. 내부 레지스트리를 쓴다면 `image.repository`를 그 주소로 바꾸고, 로그인이 필요하면 `imagePullSecrets`도 지정합니다.
 
 ### 4-4. 설치와 관리자 설정
 
@@ -355,7 +375,34 @@ kubectl -n yona rollout restart statefulset/yona
 ```
 
 - 복제본은 1개로 고정되어 있으며, 늘리면 안 됩니다. 업데이트할 때는 잠깐 접속이 끊깁니다.
-- `helm uninstall`을 해도 데이터 볼륨은 남습니다.
+- `helm uninstall`을 해도 Yona와 PostgreSQL의 볼륨, 비밀번호 Secret은 남습니다. 같은 이름으로 다시 설치하면 이어서 씁니다.
+- 자동 백업은 없습니다. 아래처럼 데이터베이스를 내려받고, Yona의 데이터 볼륨도 함께 백업하십시오.
+
+```bash
+kubectl -n yona exec yona-postgresql-0 -c postgresql -- pg_dump -U yona -Fc yona > yona.dump
+```
+
+- `postgresql.image.tag`의 주 버전(16)은 그냥 올리면 안 됩니다. 기존 볼륨을 읽지 못하므로 백업한 뒤 새 볼륨에 복원해야 합니다.
+
+### 4-5. 이미 운영하는 데이터베이스 쓰기
+
+[2-2절](#2-2-데이터베이스-만들기)처럼 데이터베이스를 만들고, 비밀번호를 Secret에 저장합니다.
+
+```bash
+printf '%s' 'change-this-db-password' > db-password.txt
+kubectl -n yona create secret generic yona-db-password --from-file=password=db-password.txt
+rm db-password.txt
+```
+
+값 파일에서 `postgresql` 블록을 빼고 아래를 넣습니다. `database.url`을 적으면 차트가 PostgreSQL을 띄우지 않습니다.
+
+```yaml
+database:
+  type: postgresql
+  url: jdbc:postgresql://db.example.com:5432/yona
+  username: yona
+  existingSecret: yona-db-password
+```
 
 ## 5. 메일과 SSH 설정
 
