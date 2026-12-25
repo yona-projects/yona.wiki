@@ -199,16 +199,29 @@ server {
 
 ## 3. 컨테이너 배포
 
-Docker와 Docker Compose로 Yona와 PostgreSQL을 함께 띄웁니다. 배포 파일은 [yona-install](https://github.com/yona-projects/yona-install) 저장소에 있고, 이미지는 릴리스의 jar로 직접 만듭니다.
+Docker와 Docker Compose로 Yona와 PostgreSQL을 함께 띄웁니다. 배포 파일은 [yona-install](https://github.com/yona-projects/yona-install) 저장소에 있고, 이미지는 [`ghcr.io/yona-projects/yona`](https://github.com/yona-projects/yona/pkgs/container/yona)에서 받습니다. 이미지는 amd64와 arm64를 지원합니다.
 
-### 3-1. 이미지 만들기
+### 3-1. 배포 파일 받기
 
 ```bash
 git clone https://github.com/yona-projects/yona-install.git
 cd yona-install
-curl -fL -o yona.jar https://github.com/yona-projects/yona/releases/download/v2.0.0-rc2/yona-2.0.0-rc2.jar
-docker build -f deploy/docker/Dockerfile -t yona:2.0.0-rc2 .
 ```
+
+이미지는 [3-3절](#3-3-시작과-관리자-설정)에서 시작할 때 자동으로 받습니다. `latest` 태그는 없으므로 버전을 꼭 적습니다.
+
+서버가 인터넷에 접속할 수 없으면 다른 컴퓨터에서 이미지를 파일로 저장해 옮깁니다. PostgreSQL 이미지(`postgres:16`)도 같은 방법으로 옮깁니다.
+
+```bash
+# 인터넷이 되는 컴퓨터
+docker pull ghcr.io/yona-projects/yona:2.0.0-rc2
+docker save -o yona-image.tar ghcr.io/yona-projects/yona:2.0.0-rc2
+
+# 서버
+docker load -i yona-image.tar
+```
+
+두 컴퓨터의 CPU 종류가 다르면 `docker pull`에 `--platform linux/amd64`나 `--platform linux/arm64`를 붙여 서버에 맞춥니다.
 
 ### 3-2. 설정
 
@@ -220,7 +233,7 @@ cd deploy/compose
 
 ```bash
 COMPOSE_PROFILES=postgres
-YONA_IMAGE=yona
+YONA_IMAGE=ghcr.io/yona-projects/yona
 YONA_VERSION=2.0.0-rc2
 YONA_DB_NAME=yona
 YONA_DB_USER=yona
@@ -264,12 +277,15 @@ docker compose restart yona
 
 Helm 차트도 yona-install 저장소에 있습니다. 차트는 Yona만 띄우므로 **PostgreSQL은 미리 준비**해야 합니다. 데이터베이스는 [2-2절](#2-2-데이터베이스-만들기)처럼 만듭니다.
 
-### 4-1. 이미지 올리기
+### 4-1. 배포 파일과 이미지
 
-[3-1절](#3-1-이미지-만들기)에서 만든 이미지를 클러스터가 접근할 수 있는 레지스트리에 올립니다.
+배포 파일은 [3-1절](#3-1-배포-파일-받기)처럼 받습니다. 차트는 `ghcr.io/yona-projects/yona` 이미지를 기본으로 씁니다.
+
+클러스터가 `ghcr.io`에 접속할 수 없을 때만 이미지를 내부 레지스트리로 복사합니다.
 
 ```bash
-docker tag yona:2.0.0-rc2 registry.example.com/yona:2.0.0-rc2
+docker pull ghcr.io/yona-projects/yona:2.0.0-rc2
+docker tag ghcr.io/yona-projects/yona:2.0.0-rc2 registry.example.com/yona:2.0.0-rc2
 docker push registry.example.com/yona:2.0.0-rc2
 ```
 
@@ -289,7 +305,7 @@ rm db-password.txt
 
 ```yaml
 image:
-  repository: registry.example.com/yona
+  repository: ghcr.io/yona-projects/yona
   tag: "2.0.0-rc2"
 
 database:
@@ -321,7 +337,7 @@ persistence:
   size: 50Gi
 ```
 
-`ingress`의 클래스와 주석은 클러스터에서 쓰는 인그레스 컨트롤러에 맞춥니다. `yona-tls`는 인증서가 든 Secret의 이름입니다. 비공개 레지스트리를 쓴다면 `imagePullSecrets`도 지정합니다.
+`ingress`의 클래스와 주석은 클러스터에서 쓰는 인그레스 컨트롤러에 맞춥니다. `yona-tls`는 인증서가 든 Secret의 이름입니다. 내부 레지스트리를 쓴다면 `image.repository`를 그 주소로 바꾸고, 로그인이 필요하면 `imagePullSecrets`도 지정합니다.
 
 ### 4-4. 설치와 관리자 설정
 
