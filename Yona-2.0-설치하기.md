@@ -199,13 +199,13 @@ server {
 
 ## 3. 컨테이너 배포
 
-Docker와 Docker Compose로 Yona와 PostgreSQL을 함께 띄웁니다. 배포 파일은 [yona-install](https://github.com/yona-projects/yona-install) 저장소에 있고, 이미지는 [`ghcr.io/yona-projects/yona`](https://github.com/yona-projects/yona/pkgs/container/yona)에서 받습니다. 이미지는 amd64와 arm64를 지원합니다.
+Docker와 Docker Compose로 Yona와 PostgreSQL을 함께 띄웁니다. 배포 파일은 [yona 저장소의 deploy](https://github.com/yona-projects/yona/tree/next/deploy) 폴더에 있고, 이미지는 [`ghcr.io/yona-projects/yona`](https://github.com/yona-projects/yona/pkgs/container/yona)에서 받습니다. 이미지는 amd64와 arm64를 지원합니다.
 
 ### 3-1. 배포 파일 받기
 
 ```bash
-git clone https://github.com/yona-projects/yona-install.git
-cd yona-install
+git clone --depth 1 -b next https://github.com/yona-projects/yona.git
+cd yona
 ```
 
 이미지는 [3-3절](#3-3-시작과-관리자-설정)에서 시작할 때 자동으로 받습니다. `latest` 태그는 없으므로 버전을 꼭 적습니다.
@@ -275,7 +275,7 @@ docker compose restart yona
 
 ## 4. Helm 배포
 
-Helm 차트도 yona-install 저장소에 있습니다. 차트는 Yona만 띄우므로 **PostgreSQL은 미리 준비**해야 합니다. 데이터베이스는 [2-2절](#2-2-데이터베이스-만들기)처럼 만듭니다.
+Helm 차트도 같은 폴더에 있습니다. 차트는 Yona만 띄우므로 **PostgreSQL은 미리 준비**해야 합니다. 데이터베이스는 [2-2절](#2-2-데이터베이스-만들기)처럼 만듭니다.
 
 ### 4-1. 배포 파일과 이미지
 
@@ -341,10 +341,10 @@ persistence:
 
 ### 4-4. 설치와 관리자 설정
 
-3-1절에서 받은 `yona-install` 폴더의 바깥에서 실행합니다.
+3-1절에서 받은 `yona` 폴더의 바깥에서 실행합니다.
 
 ```bash
-helm install yona ./yona-install/deploy/helm/yona -n yona -f values-yona.yaml
+helm install yona ./yona/deploy/helm/yona -n yona -f values-yona.yaml
 kubectl -n yona rollout status statefulset/yona
 ```
 
@@ -415,7 +415,7 @@ sudo systemctl start yona
 | 메일의 링크가 `localhost:9000`으로 나옴 | `yona.hostname`을 정하지 않았습니다 |
 | `Password authentication is not supported` | Git에 웹 비밀번호를 넣었습니다. 개인 액세스 토큰을 씁니다 |
 | 컨테이너가 `AccessDeniedException`으로 다시 시작을 반복함 | 컨테이너가 `secrets/db_password`를 읽지 못합니다. 파일 권한을 444로 둡니다(3-2절) |
-| 파드가 `read-only file system` 오류로 시작하지 못하거나 로그에 `For input string: "tcp://..."`가 나옴 | 차트 0.1.0의 결함입니다. yona-install 저장소를 다시 받아 0.1.1 이상을 씁니다 |
+| 파드가 `read-only file system` 오류로 시작하지 못하거나 로그에 `For input string: "tcp://..."`가 나옴 | 차트 0.1.0의 결함입니다. 배포 파일을 다시 받아 0.1.1 이상을 씁니다 |
 
 ## 9. 설치한 다음
 

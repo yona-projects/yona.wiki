@@ -32,7 +32,7 @@
 
 ### 컨테이너와 쿠버네티스
 
-Docker Compose와 Helm으로도 설치할 수 있습니다. 배포 파일은 [yona-install](https://github.com/yona-projects/yona-install) 저장소에 있습니다.
+Docker Compose와 Helm으로도 설치할 수 있습니다. 배포 파일은 [yona 저장소의 deploy](https://github.com/yona-projects/yona/tree/next/deploy) 폴더에 있습니다.
 
 ### v1.6을 쓰는 경우
 
