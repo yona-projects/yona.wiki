@@ -14,6 +14,7 @@ Welcome to the yona wiki!
 * [[Yona가 무엇인가?|Yona가 무엇인가?]]
 * [[왜 Yona를 써야 하나?|왜 Yona를 써야 하나?]]
 * [[Yona 배포 라이선스|Yona 배포 라이선스]]
+* [[Yona 2.0 화면 둘러보기|Yona 2.0 화면 둘러보기]] - 이슈, 코드, 리뷰, 위키, 관리 화면
 * [[Yona 설치 환경|Yona 설치 환경]] - HW/SW 요구사양
 * [Yona 버전별 릴리즈 정보](https://github.com/yona-projects/yona/tags)
 * [[Yona 개발 원칙과 철학]]
